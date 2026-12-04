@@ -15,19 +15,25 @@
 |   root@l0xre:~$ decode --truth  |
 '================================='
 </pre>
-# Uncensored On-Demand 
-# 256K context · ON 12 GB Cards 
-# 3060 98 t/s - 4070 ti 175 t/s 
+# Uncensored On-Demand
+# Inkling Low · Up to 1M Context · 12 GB Profile
 
-**L0xRE v0.1.6.5 (Sparse Defaults, Pooled Prefill & CLOCK Gather) updates v0.1.6.4 on Linux and native Windows.**
+**L0xRE v0.1.7 adds Inkling Low alongside Qwen F1 in one Linux and native Windows runtime.**
 
-<sub>Short-prompt decode on native Linux using the transformer essay and Python quicksort prompts. [Benchmark method](docs/BENCHMARKS.md#v016-sparse)</sub>
-
-**[⬇ Download the latest release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/latest)** · **[Install](#install)** · **[Point your AI agent at it](#let-your-ai-agent-install-it)**
-
-**New in v0.1.6.5:** Promoted the new sparse attention defaults (`tile 256 × top-k 16,384 + 11,648 sink`, `L0XRE_SPARSE_PREFILL_POOLED=1`, `L0XRE_SPARSE_GEN_ANCHOR=1`, and CLOCK unit-cache gather v3), short-append `n - 4` near-end checkpoint retention, image-safe sparse rollback, selective cache invalidation on cuts, sparse mask v2, and runtime generation tuning knobs (`L0XRE_SPARSE_GEN_TOPK`, `GEN_SINK`, `GEN_WIDTH`, `GEN_WINDOW`, `GEN_SINK_AUTO`). Verified on RTX 3060 12 GB (`11,175 MiB` boot VRAM, `55.73` tok/s narrative / `100.17` tok/s code) and RTX 5090 (Linux & Windows). [v0.1.6.5 release notes](docs/V0165-RELEASE.md) · [v0.1.6.4 release notes](docs/V0164-RELEASE.md) · [v0.1.6.3 release notes](docs/V0163-RELEASE.md) · [v0.1.6.2 release notes](docs/V0162-RELEASE.md) · [v0.1.6.1 release notes](docs/V0161-RELEASE.md) · [v0.1.6 release notes](docs/V016-RELEASE.md)
+**[⬇ Download v0.1.7](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7)** · **[Inkling Low quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md)** · **[Install](#install)**
 
 </div>
+
+## v0.1.7: Inkling Low with a 1M-token context
+
+The [L0xRE-v1-Inkling-Mini-2-Low model](https://huggingface.co/YourHighnessLA/L0xRE-v1-Inkling-Mini-2-Low) has a **1,048,576-token context profile for 12 GB GPUs**. The profile uses D-LSA sparse attention, a `q4_0` KV cache, CPU-offloaded token embeddings, and a DFlash2 draft. v0.1.7 also fixes Inkling tool-call parsing for reordered arguments and avoids dispatching undeclared tool names.
+
+- **12 GB fit check:** v0.1.7 booted and generated on a Linux RTX 3060 with the 1M slot configured. GPU memory at the smoke-test sample was **11,135 MiB out of 12,288 MiB**. This was not a peak measurement or a million-token prompt. An earlier RTX 3060 test retrieved **3/3 text facts** and **2/2 image colors** from a **749,855-token** multimodal prompt.
+- **Near-1M retrieval:** The model card records a separate RTX 5090 test at **1,047,936 input tokens**, with **16/16** needle retrieval and **10.77 GB** peak VRAM. That result used the earlier v3 sparse map; it is not a v0.1.7 peak-VRAM result or a 3060 result.
+- **v0.1.7 speed highlights:** On an RTX 5090 running native Windows, Inkling averaged **274 tok/s** for short code decode and **168 tok/s** for short narrative decode (five runs each), and **4,837 tok/s** prefill at 10K (three runs). These are workload-specific results, not 1M-context speeds. At 250K, the single measured sample was **4,232 tok/s** prefill and **124 tok/s** decode. The 90K and 250K runs missed their historical speed targets.
+- **Build coverage:** Linux and native Windows archives are available for `sm86`, `sm89`, and `sm120`. Windows `sm86` and `sm89` are **build verified**, not GPU-tested. See the [release notes](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7) for per-target test status.
+
+Choose the archive for your OS and GPU, then follow the [Inkling Low quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md). The model, draft, and sparse map are separate from the runtime archive. Leave room in the context window for your response, and allow VRAM headroom for a display or other applications.
 
 ## v0.1.6 decode benchmarks
 
@@ -73,13 +79,17 @@ Decode varies with the workload. The RTX 4090 and WSL2 RTX 5090 rows use the sam
 
 ## v0.1.5: L0xRE-V2-27b-Low
 
-v0.1.5 makes **[L0xRE-V2-27b-Low](https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low)** the default model. The size and speed are the same as v1, and it is 24% closer to BF16 overall on a closed holdout, 29% closer on agentic text and 34% closer on code. The runtime fast-paths four more projection shapes for it, with no kernel changes.
+v0.1.5 made **[L0xRE-V2-27b-Low](https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low)** the default model. The size and speed are the same as v1, and it is 24% closer to BF16 overall on a closed holdout, 29% closer on agentic text and 34% closer on code. The runtime fast-paths four more projection shapes for it, with no kernel changes.
 - **Coverage:** Linux sm86 is the RTX 3060 production build. Linux sm89 and sm120 and Windows sm120 were smoke-tested on RTX 4090 and 5090. Windows sm86/sm89 are build-verified.
 - **Updating:** `update.sh` / `update.cmd` downloads V2 next to v1 and keeps v1 for rollback.
 
 See the [v0.1.5 release notes](docs/V015-RELEASE.md). The earlier [v0.1.4 notes](docs/V014-RELEASE.md) still describe the runtime speed work.
 
 ## Install
+
+**For v0.1.7 and Inkling Low:** Download the [v0.1.7 runtime archive](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7) for your platform and follow its [quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md). The v0.1.7 archives include the Inkling Low and Qwen F1 launch profiles.
+
+### Existing Qwen installer (v0.1.6.5)
 
 You need an NVIDIA GPU with 12 GB or more (RTX 30, 40 or 50 series), a recent NVIDIA driver and about 20 GB of free disk. The download is about 11 GB.
 
@@ -106,7 +116,7 @@ bash install-l0xre.sh --vision
 
 ## Let your AI agent install it
 
-Paste this to your AI agent (Claude Code, Codex, Cursor, Hermes or any agent that can run commands):
+For Inkling Low, point your agent to the [v0.1.7 quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md). For the existing Qwen installer, paste this to your AI agent:
 
 > Install L0xRE on this machine by following https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/main/docs/AGENT-INSTALL.md, then connect yourself to it.
 
@@ -116,7 +126,7 @@ Paste this to your AI agent (Claude Code, Codex, Cursor, Hermes or any agent tha
 npx skills add seanyourhighness/L0xRE-BeeLLama-Low --skill uncensored
 ```
 
-Or download `L0xRE-uncensored-skill.tar.gz` / `L0xRE-uncensored-skill.zip` from the [latest release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/latest) (see [skills/uncensored/SKILL.md](skills/uncensored/SKILL.md)). Supports `/uncensored`, `/uncensored on`, `/uncensored off`, and `/uncensored status` at runtime against `/l0xre/cvec`.
+Or download `L0xRE-uncensored-skill.tar.gz` / `L0xRE-uncensored-skill.zip` from the [v0.1.6.5 release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.6.5) (see [skills/uncensored/SKILL.md](skills/uncensored/SKILL.md)). Supports `/uncensored`, `/uncensored on`, `/uncensored off`, and `/uncensored status` at runtime against `/l0xre/cvec`.
 
 ## More
 
