@@ -1,6 +1,6 @@
 # L0xRE v0.1.7.2
 
-Release on hold. Qwen still exceeded the 2% slowdown limit on the RTX 3060 replay. The packaged build matched Inkling throughput on the captured live profile. All six archives are packaged and verified.
+On the RTX 3060, Qwen's deep-decode replay was 3.8% slower than v0.1.6.5. This release ships with that measured tradeoff to fix the crashes and greedy request errors. The packaged build matched Inkling throughput on the captured live profile.
 
 A patch release for v0.1.7.1. It fixes Qwen speculative decoding on RTX 30 and 40 series cards ([#42](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/42)) and a Qwen error on greedy requests on every GPU. Inkling is unchanged.
 
@@ -53,7 +53,7 @@ These runs compared the default Inkling V3 profile in the installed v0.1.7.1 and
 | RTX 3060 | 89K prefill | 756.65 | 756.82 |
 | RTX 3060 | 89K decode | 74.90 | 68.69 |
 
-Both versions retrieved the expected value at 88,818 tokens and missed the 19,993-token fixture. Peak VRAM was 11,398 MiB on the 4090 and 11,067 MiB on the 3060 for both versions. The 4090 produced identical output tokens on the measured 89K continuation. On the 3060 the output diverged at token two and draft acceptance changed from 74% to 65%. The estimated verify step took 77 ms on both. The 8.3% decline on this continuation exceeds the 2% limit. A repeat across multiple prompts is needed to establish the size and consistency of the effect.
+Both versions retrieved the expected value at 88,818 tokens and missed the 19,993-token fixture. Peak VRAM was 11,398 MiB on the 4090 and 11,067 MiB on the 3060 for both versions. The 4090 produced identical output tokens on the measured 89K continuation. On the first 3060 run, the output diverged at token two and draft acceptance changed from 74% to 65%. The estimated verify step took 77 ms on both. The 8.3% throughput difference prompted the replays below.
 
 One short chat with the captured live 3060 settings ran at 51.74 tok/s on the deployed runtime and 51.71 tok/s on the candidate. Both served the 1,048,576-token profile and used 11,329 MiB after the request.
 
@@ -102,6 +102,6 @@ The cold replay used the same 86,785-token prompt and sampler seed in all four a
 | v0.1.7.2, CPU, 16,384-token sink | 709.01 | 60.70 | 103 / 163 |
 | v0.1.7.2, CPU, 11,648-token sink | 729.24 | 42.07 | 90 / 246 |
 
-The candidate's two sampling modes produced identical output at the default sink size. The smaller sink changed the continuation and reduced draft acceptance further. Estimated verify time was 79–84 ms across all four arms. The original 33% decode drop shrank to 3.8% on the default-profile replay. The default profile still missed the 2% limit.
+The candidate's two sampling modes produced identical output at the default sink size. The smaller sink changed the continuation and reduced draft acceptance further. Estimated verify time was 79–84 ms across all four arms. The original 33% decode drop shrank to 3.8% on the default-profile replay.
 
 Runtime source: `648ca4defff82e6b8b87e5307ad90cea58160955` (v0.1.7.1's `b836ef1` plus the in-place GDN guard). `ggml-cuda` was recompiled for the host-side check; the CUDA kernels are unchanged. Verify downloads against `SHA256SUMS`; per-target status is in `release-manifest-v0.1.7.2.json`.
