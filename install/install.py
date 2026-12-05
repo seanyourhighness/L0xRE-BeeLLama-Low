@@ -242,7 +242,22 @@ def check_space(install_dir, models_dir, records, runtime_reserve):
             raise ValueError(f"Insufficient free disk space on {parent}: need about {amount / 1e9:.1f} GB")
 
 
-def write_launcher(install_dir, runtime, models_dir, plan, vision, port):
+def is_v017(plan):
+    return plan["package"].get("launcher_style") == "v017"
+
+
+def kit_command(runtime, models_dir, plan, vision, port, profile):
+    """v0.1.7.1+: the kit's own launch.py downloads, verifies and starts everything."""
+    args = [sys.executable, str(runtime / "launch.py"), "--profile", profile,
+            "--models-dir", str(models_dir), "--gpu", plan["gpu"]["uuid"]]
+    if not vision:
+        args.append("--no-vision")
+    if port != 8080:
+        args += ["--port", str(port)]   # otherwise the settings file / default decides
+    return args
+
+
+def write_launcher(install_dir, runtime, models_dir, plan, vision, port, profile="inkling"):
     receipt_path = install_dir / "INSTALLATION.json"
     args = [sys.executable, str(runtime / plan["package"]["launcher"]), "serve", "--arch", plan["gpu"]["arch"],
             "--profile", plan.get("launch_profile", "r6"),
@@ -258,6 +273,8 @@ def write_launcher(install_dir, runtime, models_dir, plan, vision, port):
         args += ["--qualification-probe"]
     if vision:
         args += ["--mmproj", str(models_dir / plan["package"].get("projector_filename", "mmproj-Qwen3.8-27B-Q5_K-MIX.gguf" if plan["package"].get("launcher_style") == "v01" else "mmproj-Qwen3.8-27B-Q8_0.gguf"))]
+    if is_v017(plan):
+        args = kit_command(runtime, models_dir, plan, vision, port, profile)
     if plan.get("mode") == "dual-fast-experimental":
         source = Path(__file__).with_name("dual-launch.py")
         helper = install_dir / "launchers" / sha256(source)[:16] / source.name
@@ -283,7 +300,8 @@ def write_launcher(install_dir, runtime, models_dir, plan, vision, port):
         'bash "$stage/install.sh" --update --dir ' + shlex.quote(str(install_dir)) + ' "$@"\n')
     updater.chmod(0o755)
     (install_dir / "INSTALLATION.json").write_text(json.dumps({**plan, "models_dir": str(models_dir),
-                                                               "runtime": str(runtime), "vision": vision, "port": port}, indent=2) + "\n")
+                                                               "runtime": str(runtime), "vision": vision, "port": port,
+                                                               "profile": profile}, indent=2) + "\n")
     return script
 
 
@@ -299,6 +317,9 @@ def main(argv=None):
     parser.add_argument("--update", action="store_true", help="Keep installed GPU, models, vision and port while selecting the current release")
     parser.add_argument("--rollback", action="store_true", help="Restore the previous verified runtime and start script")
     parser.add_argument("--vision", action="store_true")
+    parser.add_argument("--no-vision", action="store_true", help="v0.1.7.1+: text only (vision is on by default)")
+    parser.add_argument("--profile", choices=("inkling", "qwen"),
+                        help="v0.1.7.1+: model profile (default inkling: L0xRE v3 polished Inkling Low)")
     parser.add_argument("--runtime-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="Show the selection without writing files or downloading artifacts")
     parser.add_argument("--yes", action="store_true", help="Accept the planned downloads without a prompt")
@@ -329,6 +350,9 @@ def main(argv=None):
                 options.gpu = previous["gpu"]["uuid"]
         options.models_dir = options.models_dir or Path(previous["models_dir"])
         options.vision = options.vision or previous["vision"]
+        # receipts from before v0.1.7.1 carry no profile: those installs were Qwen, so keep it (same files, no new download)
+        options.profile = options.profile or previous.get("profile") or "qwen"
+        options.no_vision = options.no_vision or (previous.get("profile") is not None and not previous["vision"])
         options.port = options.port if options.port is not None else previous["port"]
         options.allow_candidate = options.allow_candidate or previous["package"]["status"] == "candidate" or previous.get("mode") == "dual-fast-experimental"
     options.port = options.port if options.port is not None else 8080
@@ -348,19 +372,29 @@ def main(argv=None):
     plan = (make_dual_plan(catalog, options.gpus, options.allow_candidate, options.runtime_archive) if options.gpus else
             make_plan(catalog, detect_gpu(options.gpu), options.allow_candidate, options.runtime_archive))
     options.vision = options.vision or plan["package"].get("requires_projector", False)
+    if is_v017(plan):
+        if plan.get("mode"):
+            raise ValueError("v0.1.7.1 supports one GPU per process; select --gpu instead of --gpus")
+        options.vision = not options.no_vision
+        options.profile = options.profile or "inkling"
+        plan["profile"] = options.profile
     install_dir = options.dir.expanduser().resolve()
     models_dir = (options.models_dir or install_dir / "models").expanduser().resolve()
     plan.update({"install_dir": str(install_dir), "models_dir": str(models_dir), "vision": options.vision, "port": options.port})
     if options.dry_run:
         print(json.dumps(plan, indent=2))
         return 0
-    for command in ("curl", "zstd", "numactl"):
+    for command in ("curl", "zstd") + (() if is_v017(plan) else ("numactl",)):
         if not shutil.which(command):
             raise ValueError(f"Missing {command}. On Ubuntu / Debian: sudo apt-get install curl zstd numactl")
     if len(os.sched_getaffinity(0)) < 4:
         raise ValueError("L0xRE needs at least 4 accessible CPU cores")
-    records = select_model_records(catalog, plan, options.vision)
-    if not options.runtime_only:
+    records = [] if is_v017(plan) else select_model_records(catalog, plan, options.vision)
+    if is_v017(plan) and not options.runtime_only:
+        # sizes only, for the free-space check; the kit's launch.py downloads and verifies them
+        records = [r for r in plan["package"]["model_assets"][options.profile]
+                   if options.vision or r["key"] != "mmproj"]
+    if not options.runtime_only and not is_v017(plan):
         for record in records:
             path = models_dir / record["filename"]
             if path.exists():
@@ -385,11 +419,15 @@ def main(argv=None):
         addon_archive = get_artifact(addon, install_dir / "downloads")
         addon_root = install_dir / ("dual-" + addon["sha256"][:12])
         plan["dual_addon_root"] = str(unpack(addon_archive, addon_root, addon))
-    if not options.runtime_only:
+    if not options.runtime_only and is_v017(plan):
+        command = kit_command(runtime, models_dir, plan, options.vision, options.port, options.profile) + ["--download-only"]
+        subprocess.run(command, check=True)
+    elif not options.runtime_only:
         for record in records:
             get_artifact(record, models_dir)
     plan["target_model"] = catalog["models"]["target"]["filename"]
-    script = write_launcher(install_dir, runtime, models_dir, plan, options.vision, options.port)
+    script = write_launcher(install_dir, runtime, models_dir, plan, options.vision, options.port,
+                            options.profile or "inkling")
     print(f"Setup complete. Start: {shlex.quote(str(script))}\nCheck the launcher: {shlex.quote(str(script))} --dry-run\nAPI: http://127.0.0.1:{options.port}/v1")
     if options.runtime_only:
         print("Runtime-only setup: download the pinned models or rerun without --runtime-only before starting.")

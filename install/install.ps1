@@ -9,6 +9,8 @@ param(
     [switch]$Update,
     [switch]$Rollback,
     [switch]$Vision,
+    [switch]$NoVision,
+    [Alias('Profile')][ValidateSet('inkling','qwen')][string]$ModelProfile,
     [switch]$RuntimeOnly,
     [switch]$DryRun,
     [switch]$Yes,
@@ -67,6 +69,28 @@ function Get-InstallModelRecords($Catalog, $Plan, [bool]$Vision) {
         $records += $projector
     }
     return $records
+}
+
+function Get-InstallPython {
+    # v0.1.7.1+ kits start through their own launch.py (native 64-bit Python 3.10+).
+    foreach ($candidate in @(@('py.exe','-3'), @('python.exe'), @('python3.exe'))) {
+        $exe = Get-Command $candidate[0] -ErrorAction SilentlyContinue
+        if (-not $exe) { continue }
+        $extra = @($candidate | Select-Object -Skip 1)
+        # No quotes inside the code: Windows PowerShell 5.1 strips embedded double quotes from native arguments.
+        # try/catch: with ErrorActionPreference=Stop, 5.1 turns redirected native stderr (e.g. the Store stub) into an error.
+        $ok = $null
+        try { $ok = & $exe.Source @extra -c 'import sys; print(int(sys.version_info >= (3,10) and sys.maxsize > 2**32))' 2>$null } catch { continue }
+        if ($LASTEXITCODE -eq 0 -and "$ok".Trim() -eq '1') { return @($exe.Source) + $extra }  # callers wrap in @() for a flat array
+    }
+    throw 'Native 64-bit Python 3.10+ is required (https://www.python.org/downloads/windows/ or: winget install Python.Python.3.12).'
+}
+
+function Get-KitArguments([string]$Runtime, [string]$ModelRoot, $Plan, [bool]$WithVision, [int]$ListenPort, [string]$KitProfile) {
+    $arguments = @((Join-Path $Runtime 'launch.py'), '--profile', $KitProfile, '--models-dir', $ModelRoot, '--gpu', $Plan.gpu.uuid)
+    if (-not $WithVision) { $arguments += '--no-vision' }
+    if ($ListenPort -ne 8080) { $arguments += @('--port', "$ListenPort") }  # otherwise the settings file / default decides
+    return $arguments  # callers wrap in @(); a ,-wrapped return would nest and be passed as one joined string
 }
 
 function Get-InstallPlan($Catalog, $SelectedGpu, [bool]$Candidates, [string]$Archive) {
@@ -259,7 +283,14 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
     $targetName = if ($Plan.PSObject.Properties['target_model']) { $Plan.target_model } else { 'L0xRE-27b-Low.gguf' }
     $target = Join-Path $ModelRoot $targetName
     $draft = Join-Path $ModelRoot 'Qwen3.8-27B-DFlash2-Q4_K_M.gguf'
-    if ($Plan.package.launcher_style -eq 'rc5d-kit') {
+    if ($Plan.package.launcher_style -eq 'v017') {
+        $python = @(Get-InstallPython)
+        $kitProfile = if ($Plan.PSObject.Properties['profile']) { $Plan.profile } else { 'inkling' }
+        $arguments = @($python | Select-Object -Skip 1) + @(Get-KitArguments $Runtime $ModelRoot $Plan $WithVision $ListenPort $kitProfile)
+        $callLines = @(('$python = ' + (Quote-InstallString $python[0])),
+            ('$argsForServer = @(' + (($arguments | ForEach-Object { Quote-InstallString $_ }) -join ', ') + ')'),
+            'if ($DryRun) { $argsForServer += ''--print-command'' }', '& $python @argsForServer @args')
+    } elseif ($Plan.package.launcher_style -eq 'rc5d-kit') {
         $entries = @(('ModelDir = ' + (Quote-InstallString $ModelRoot)), ('Port = ' + $ListenPort))
         if ($WithVision) { $entries += 'Vision = $true' }
         $callLines = @(('$serverParameters = @{ ' + ($entries -join '; ') + ' }'),
@@ -351,6 +382,7 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
     }
     [IO.File]::WriteAllText($script, $scriptText, (New-Object Text.UTF8Encoding $true))
     $receipt = @{ selection = $Plan; runtime = $Runtime; models_dir = $ModelRoot; vision = $WithVision; port = $ListenPort }
+    if ($Plan.PSObject.Properties['profile']) { $receipt.profile = $Plan.profile }
     [IO.File]::WriteAllText((Join-Path $Root 'INSTALLATION.json'), ($receipt | ConvertTo-Json -Depth 12), (New-Object Text.UTF8Encoding $false))
     $updateLines = @('param([switch]$DryRun, [switch]$Yes, [switch]$Rollback)', '$ErrorActionPreference = "Stop"',
         '$stage = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())',
@@ -399,6 +431,13 @@ function Invoke-L0xreInstall {
         }
         if (-not $ModelsDir) { $ModelsDir = $old.models_dir }
         if (-not $installBoundParameters.ContainsKey('Vision')) { $Vision = [bool]$old.vision }
+        if ($old.PSObject.Properties['profile']) {
+            if (-not $ModelProfile) { $ModelProfile = $old.profile }
+            if (-not $installBoundParameters.ContainsKey('NoVision') -and -not $old.vision) { $NoVision = $true }
+        } elseif (-not $ModelProfile) {
+            # receipts from before v0.1.7.1 carry no profile: those installs were Qwen (same files, no new download)
+            $ModelProfile = 'qwen'
+        }
         if (-not $installBoundParameters.ContainsKey('Port')) { $Port = [int]$old.port }
         if ($old.selection.package.status -ne 'certified') { $AllowCandidate = $true }
     }
@@ -410,6 +449,13 @@ function Invoke-L0xreInstall {
     $plan = if ($Gpus) { Get-DualInstallPlan $catalog $Gpus ([bool]$AllowCandidate) $RuntimeArchive }
             else { Get-InstallPlan $catalog (Get-InstallGpu $Gpu) ([bool]$AllowCandidate) $RuntimeArchive }
     if ($plan.package.PSObject.Properties['requires_projector'] -and $plan.package.requires_projector) { $Vision = $true }
+    $isV017 = $plan.package.PSObject.Properties['launcher_style'] -and $plan.package.launcher_style -eq 'v017'
+    if ($isV017) {
+        if ($plan.PSObject.Properties['mode']) { throw 'v0.1.7.1 supports one GPU per process; select -Gpu instead of -Gpus.' }
+        $Vision = -not $NoVision
+        if (-not $ModelProfile) { $ModelProfile = 'inkling' }
+        $plan | Add-Member -Force NoteProperty profile $ModelProfile
+    }
     $modelRoot = if ($ModelsDir) { Get-InstallFullPath $ModelsDir } else { Join-Path $root 'models' }
     if ($DryRun) {
         @{ selection = $plan; install_dir = $root; models_dir = $modelRoot; vision = [bool]$Vision; port = $Port } | ConvertTo-Json -Depth 12
@@ -417,8 +463,12 @@ function Invoke-L0xreInstall {
     }
     if (-not (Get-Command curl.exe -ErrorAction SilentlyContinue)) { throw 'curl.exe is required (included with current Windows installations).' }
     Test-InstallCpu
-    $records = @(Get-InstallModelRecords $catalog $plan ([bool]$Vision))
-    if (-not $RuntimeOnly) {
+    if ($isV017) {
+        $python = @(Get-InstallPython)
+        # sizes only, for the free-space check; the kit's launch.py downloads and verifies the files
+        $records = @($plan.package.model_assets.$ModelProfile | Where-Object { $Vision -or $_.key -ne 'mmproj' })
+    } else { $records = @(Get-InstallModelRecords $catalog $plan ([bool]$Vision)) }
+    if (-not $RuntimeOnly -and -not $isV017) {
         foreach ($record in $records) {
             $path = Join-Path $modelRoot $record.filename
             if (Test-Path -LiteralPath $path) { Test-InstallArtifact $path $record }
@@ -448,7 +498,11 @@ function Invoke-L0xreInstall {
         $addonRoot = Expand-InstallPackage $addonArchive $addonRoot $plan.dual_addon
         $plan | Add-Member NoteProperty dual_addon_root $addonRoot
     }
-    if (-not $RuntimeOnly) { foreach ($record in $records) { Get-InstallArtifact $record $modelRoot | Out-Null } }
+    if (-not $RuntimeOnly -and $isV017) {
+        $kitArgs = @($python | Select-Object -Skip 1) + @(Get-KitArguments $runtime $modelRoot $plan ([bool]$Vision) $Port $ModelProfile) + @('--download-only')
+        & $python[0] @kitArgs | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "Model download/verification failed (exit $LASTEXITCODE); rerun the installer to resume." }
+    } elseif (-not $RuntimeOnly) { foreach ($record in $records) { Get-InstallArtifact $record $modelRoot | Out-Null } }
     $plan | Add-Member -Force NoteProperty target_model $catalog.models.target.filename
     $script = Write-InstallLauncher $root $runtime $modelRoot $plan ([bool]$Vision) $Port
     $startCmd = [IO.Path]::ChangeExtension($script, '.cmd')

@@ -1,28 +1,44 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins the current release's six platform/architecture archives and the model hashes.
+The [public catalog](catalog.json) pins the current release (v0.1.7.1): six platform/architecture runtime archives, plus the model files for each profile, all by SHA-256.
 
-v0.1.6 uses a 12 GB profile with 256K context on all supported cards. Windows SM120 has been tested on a native RTX 5090. Windows SM86 and SM89 are build-verified.
+Two profiles ship in every archive:
 
-Linux/WSL requires Python3.12+, curl, zstd, numactl and a working NVIDIA driver on Ubuntu24.04 or compatible:
+- **`inkling`** (default): Inkling Low V3 polished, 1,048,576-token slot, DFlash2 Q6_K draft, v5c sparse map, Q8_0 vision.
+- **`qwen`**: L0xRE-V2-27b-Low (Qwen F1), 262,144-token context, Q4_0 KV cache, Q8_0 vision.
+
+Vision is on by default and loaded on demand, so text-only use keeps the projector's VRAM free. A 12 GB card that also drives a desktop gets reduced-memory settings automatically.
+
+**Linux / WSL2** needs Python 3.12+, `curl`, `zstd`, glibc 2.39+ (Ubuntu 24.04 or newer) and a working NVIDIA driver:
 
 ```bash
 curl -fL --retry 3 -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh
-bash install-l0xre.sh --dry-run --vision
-bash install-l0xre.sh --vision
+bash install-l0xre.sh --dry-run
+bash install-l0xre.sh
 ~/L0xRE/start.sh
 ```
 
-Native Windows requires x64 Windows10/11, PowerShell and a working NVIDIA driver; the runtime DLLs are bundled:
+**Native Windows** needs x64 Windows 10/11, a working NVIDIA driver and native 64-bit Python 3.10+ (`winget install Python.Python.3.12`). The CUDA runtime DLLs are bundled:
 
 ```bat
 curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
-.\install.cmd -DryRun -Vision
-.\install.cmd -Vision
+.\install.cmd -DryRun
+.\install.cmd
 ```
 
-`install.cmd` runs `install.ps1` for you, so PowerShell's script execution policy never blocks it. It takes the same options as `install.ps1`. Start the server with `start.cmd` in the install folder (or double-click it); update with `update.cmd`. Vision selects the pinned Q5 projector. Reuse models with --models-dir / -ModelsDir; choose a GPU with --gpu / -Gpu. Setup also verifies the pinned sparse map.
+`install.cmd` runs `install.ps1` for you, so PowerShell's execution policy never blocks it, and takes the same options. Start the server with `start.cmd` in the install folder (or double-click it); update with `update.cmd`.
 
-Use --runtime-archive / -RuntimeArchive for an already downloaded exact catalog archive, --runtime-only / -RuntimeOnly to supply models later, and --catalog / -CatalogPath for an explicit local catalog. Setup checks archive/model hashes and extracted package checksums and prints a launcher; it does not start an inference service or alter drivers/clocks.
+Options (Linux / Windows):
 
-Stop the server before --update / -Update. Keep previous runtime, receipt, launcher and models. See [rollback instructions](../docs/V011-ROLLBACK.md), [release notes](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases), [source provenance](../docs/V011-PROVENANCE.md) and [model checksums](../MODEL-SHA256SUMS).
+- `--profile qwen` / `-Profile qwen`: the Qwen profile instead of Inkling.
+- `--no-vision` / `-NoVision`: text only; the projector is not downloaded.
+- `--models-dir` / `-ModelsDir`: reuse model files you already have. Files with the pinned names and hashes are not downloaded again.
+- `--gpu` / `-Gpu`: choose a GPU by index or UUID. One GPU per server.
+- `--port` / `-Port`: listen port (default 8080).
+- `--runtime-archive` / `-RuntimeArchive`: an already downloaded catalog archive. `--runtime-only` / `-RuntimeOnly`: set up the runtime and download models later. `--catalog` / `-CatalogPath`: an explicit local catalog.
+
+Setup verifies the archive and every extracted file, then runs the kit's `launch.py --download-only`, which downloads the model files (resuming interrupted downloads) and checks their hashes. It prints the start command; it does not start a service or change drivers or clocks. Add `--dry-run` to `start.sh` / `start.cmd` to print the server command without starting it.
+
+Server options such as `--sink`, `--low-vram`, `--api-key` and `--host` can be added to the start script or saved in the settings file, which survives updates (`launch.py --settings-path` prints its location). See the kit's `README.md`.
+
+Stop the server before `--update` / `-Update`. An install made before v0.1.7.1 keeps the Qwen profile and its existing model files on update; add `--profile inkling` / `-Profile inkling` to switch. The previous runtime, receipt, launcher and models are kept: see [rollback instructions](../docs/V011-ROLLBACK.md), [release notes](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases) and [model checksums](../MODEL-SHA256SUMS).
