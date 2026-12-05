@@ -278,6 +278,20 @@ function Test-InstallCpu {
     }
 }
 
+function Sync-InstallProfileShortcuts([string]$Root, $Plan) {
+    foreach ($profile in @('qwen','inkling')) {
+        $shortcut = Join-Path $Root "start-$profile.cmd"
+        $text = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start.ps1`" --profile $profile %*`r`nexit /b %ERRORLEVEL%`r`n"
+        if ($Plan.package.launcher_style -eq 'v017') {
+            if (-not (Test-Path -LiteralPath $shortcut)) {
+                [IO.File]::WriteAllText($shortcut, $text, [Text.Encoding]::ASCII)
+            }
+        } elseif ((Test-Path -LiteralPath $shortcut -PathType Leaf) -and [IO.File]::ReadAllText($shortcut) -ceq $text) {
+            Remove-Item -LiteralPath $shortcut
+        }
+    }
+}
+
 function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRoot, $Plan, [bool]$WithVision, [int]$ListenPort) {
     $receiptPath = Join-Path $Root 'INSTALLATION.json'
     $targetName = if ($Plan.PSObject.Properties['target_model']) { $Plan.target_model } else { 'L0xRE-27b-Low.gguf' }
@@ -398,6 +412,7 @@ function Write-InstallLauncher([string]$Root, [string]$Runtime, [string]$ModelRo
         $cmdText = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0$name.ps1`" %*`r`nexit /b %ERRORLEVEL%`r`n"
         [IO.File]::WriteAllText((Join-Path $Root "$name.cmd"), $cmdText, (New-Object Text.ASCIIEncoding))
     }
+    Sync-InstallProfileShortcuts $Root $Plan
     return $script
 }
 
@@ -417,6 +432,7 @@ function Invoke-L0xreInstall {
             foreach ($name in @('INSTALLATION.json','start.ps1')) {
                 Copy-Item -LiteralPath (Join-Path $previous $name) -Destination (Join-Path $root $name) -Force
             }
+            Sync-InstallProfileShortcuts $root $receipt.selection
         }
         Write-Host "Previous runtime: $($receipt.runtime)"
         return
@@ -507,6 +523,7 @@ function Invoke-L0xreInstall {
     $script = Write-InstallLauncher $root $runtime $modelRoot $plan ([bool]$Vision) $Port
     $startCmd = [IO.Path]::ChangeExtension($script, '.cmd')
     Write-Host "Setup complete. Start: double-click start.cmd in $(Split-Path -Parent $startCmd)"
+    if ($isV017) { Write-Host 'Choose a profile by double-clicking start-qwen.cmd or start-inkling.cmd.' }
     Write-Host "Check the launcher from PowerShell: & $(Quote-InstallString $startCmd) -DryRun"
     Write-Host "API: http://127.0.0.1:$Port/v1"
     if ($RuntimeOnly) { Write-Host 'Runtime-only setup: supply the pinned models or rerun without -RuntimeOnly before starting.' }

@@ -257,6 +257,19 @@ def kit_command(runtime, models_dir, plan, vision, port, profile):
     return args
 
 
+def sync_profile_shortcuts(install_dir, plan):
+    for profile in ("qwen", "inkling"):
+        shortcut = install_dir / f"start-{profile}.sh"
+        script = f'#!/usr/bin/env bash\nexec "$(dirname -- "${{BASH_SOURCE[0]}}")/start.sh" --profile {profile} "$@"\n'
+        if is_v017(plan):
+            if not shortcut.exists():
+                shortcut.write_text(script)
+                shortcut.chmod(0o755)
+        elif shortcut.is_file() and shortcut.read_bytes() == script.encode("ascii"):
+            # A rollback to an older runtime can only use its original launcher.
+            shortcut.unlink()
+
+
 def write_launcher(install_dir, runtime, models_dir, plan, vision, port, profile="inkling"):
     receipt_path = install_dir / "INSTALLATION.json"
     args = [sys.executable, str(runtime / plan["package"]["launcher"]), "serve", "--arch", plan["gpu"]["arch"],
@@ -294,6 +307,7 @@ def write_launcher(install_dir, runtime, models_dir, plan, vision, port, profile
             shutil.copy2(install_dir / name, rollback / name)
     script.write_text(script_text)
     script.chmod(0o755)
+    sync_profile_shortcuts(install_dir, plan)
     updater = install_dir / "update.sh"
     updater.write_text('#!/usr/bin/env bash\nset -euo pipefail\nstage="$(mktemp -d)"\ntrap \'rm -rf -- "$stage"\' EXIT\n'
         'curl -fL --retry 3 https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh -o "$stage/install.sh"\n'
@@ -339,6 +353,7 @@ def main(argv=None):
         if not options.dry_run:
             for name in ("INSTALLATION.json", "start.sh"):
                 shutil.copy2(previous / name, install_dir / name)
+            sync_profile_shortcuts(install_dir, receipt)
         print("Previous runtime: " + receipt["runtime"])
         return 0
     if options.update:
@@ -429,6 +444,8 @@ def main(argv=None):
     script = write_launcher(install_dir, runtime, models_dir, plan, options.vision, options.port,
                             options.profile or "inkling")
     print(f"Setup complete. Start: {shlex.quote(str(script))}\nCheck the launcher: {shlex.quote(str(script))} --dry-run\nAPI: http://127.0.0.1:{options.port}/v1")
+    if is_v017(plan):
+        print("Choose a profile with start-qwen.sh or start-inkling.sh in the install directory.")
     if options.runtime_only:
         print("Runtime-only setup: download the pinned models or rerun without --runtime-only before starting.")
     return 0

@@ -316,6 +316,22 @@ $gpuRecords
     Assert-Install ($legacyModels[-1].filename -eq 'mmproj-Qwen3.8-27B-Q8_0.gguf') 'Legacy projector record changed'
     $v01.models.vision_v01.filename = 'wrong.gguf'
     Assert-Rejected { Get-InstallModelRecords $v01 $modern $true } 'Mismatched projector was accepted'
+
+    $profileDir = Join-Path $fixtureRoot 'profile install'
+    $profileRuntime = Join-Path $profileDir 'runtime'
+    [IO.Directory]::CreateDirectory($profileRuntime) | Out-Null
+    [IO.File]::WriteAllText((Join-Path $profileRuntime 'launch.py'), "import json, sys`nprint(json.dumps(sys.argv[1:]))`n")
+    $profilePlan = Get-InstallPlan $releaseCatalog $ampere $false ''
+    Write-InstallLauncher $profileDir $profileRuntime $modelRoot $profilePlan $false 8194 | Out-Null
+    foreach ($shortcut in @('start','start-qwen','start-inkling')) {
+        $expected = if ($shortcut -eq 'start-qwen') { 'qwen' } else { 'inkling' }
+        $profileArgs = @((& (Join-Path $profileDir "$shortcut.cmd") --low-vram on | ConvertFrom-Json))
+        Assert-Install ($LASTEXITCODE -eq 0) "$shortcut.cmd failed"
+        $selected = [array]::LastIndexOf($profileArgs, '--profile')
+        Assert-Install ($selected -ge 0 -and $profileArgs[$selected+1] -eq $expected) "$shortcut.cmd selected the wrong profile"
+        Assert-Install ($profileArgs -contains $modelRoot -and $profileArgs -contains '8194' -and $profileArgs -contains '--no-vision') "$shortcut.cmd lost installed settings"
+        Assert-Install (($profileArgs[-2..-1] -join ' ') -eq '--low-vram on') "$shortcut.cmd lost extra arguments"
+    }
     # The live v0.1 catalog is tested separately from the unchanged legacy matrix.
     foreach ($card in $matrix) {
         $selected = Get-InstallPlan $releaseCatalog $card $false ''
