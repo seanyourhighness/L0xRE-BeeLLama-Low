@@ -1,151 +1,76 @@
-<div align="center">
+# L0xRE v0.1.7.2
 
-<pre>
-.=================================.
-|██     ███          ████   █████ |
-|██▒   ██▒██  ██ ██  ██▒██  ██▒▒▒▒|
-|██▒   ██▒██▒  ███▒▒ ██▒██▒ ██▒   |
-|██▒   ██▒██▒   █▒▒  ████▒▒ ████  |
-|██▒   ██▒██▒  ███   ███▒▒  ██▒▒▒ |
-|██▒   ██▒██▒ ██▒██  ██▒██  ██▒   |
-|█████  ███▒▒  ▒▒ ▒▒ ██▒██▒ █████ |
-| ▒▒▒▒▒  ▒▒▒          ▒▒ ▒▒  ▒▒▒▒▒|
-|                                 |
-|&lt; INTELLIGENCE &gt; &lt; UNRESTRICTED &gt;|
-|   root@l0xre:~$ decode --truth  |
-'================================='
-</pre>
-# Uncensored On-Demand
-# Inkling Low · Up to 1M Context · 12 GB Profile
+Run [Inkling Low V3](https://huggingface.co/YourHighnessLA/L0xRE-v2-Inkling-Mini-2-Low) or [Qwen3.8-27B Low](https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low) locally on Linux or Windows. Inkling supports a 1M-token context slot, and Qwen supports 256K. Both have vision on demand.
 
-**L0xRE v0.1.7.2: Inkling Low and Qwen F1 in one Linux and native Windows runtime, with a one-command installer that downloads and verifies everything.**
+[Download v0.1.7.2](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.2) · [Installer guide](install/README.md) · [Release notes](docs/V0172-RELEASE.md)
 
-**[⬇ Download v0.1.7.2](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.2)** · **[Quickstart](docs/V0171-QUICKSTART.md)** · **[Install](#install)** · **[What's fixed](docs/V0172-RELEASE.md)**
-
-</div>
-
-## v0.1.7.2 Qwen stability and sparse attention fixes
-
-Fixes a Qwen crash on RTX 30/40 series cards and an error on greedy (`temperature: 0`) requests. Restores Qwen's sparse attention path for deep requests. Update with `update.cmd` or `bash install-l0xre.sh --update`. [Release notes](docs/V0172-RELEASE.md) · [Issue #42](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/42)
-
-## v0.1.7.1: setup fixes, verified downloads, the 3060 profile everywhere
-
-- **One command installs and starts it.** The launcher downloads the model, DFlash2 draft, sparse map and vision projector, checks every SHA-256, resumes interrupted downloads, and prints each file's state.
-- **Inkling defaults to V3 polished** with the Q6_K draft, v5c sparse map and Q8_0 vision: the configuration in service on the RTX 3060 12 GB reference system.
-- **Fixed:** "Failed to process regex" and crashes on long prompts, `failed to find ggml_backend_init` on Windows, the draft and vision projector not being downloaded, out-of-memory on 12 GB cards that drive a desktop, a backend-sampling abort, and Windows PowerShell 5.1 installer errors. Vision now loads on demand, and settings survive updates.
-- **Keep your system prompt inside the sparse sink:** 18,432 tokens (Inkling) or 16,384 (Qwen). Raise it with `--sink`.
-- **Tested on the final archives (RTX 5090):** 8/8 needle retrieval at 100K and 200K for both profiles on Linux, and 8/8 at 100K for Inkling on native Windows. Decode was within 2% of v0.1.7. Both profiles also passed on a simulated 12 GB card. Full results are in the [release notes](docs/V0171-RELEASE.md).
-
-## v0.1.7: Inkling Low with a 1M-token context
-
-The [L0xRE-v1-Inkling-Mini-2-Low model](https://huggingface.co/YourHighnessLA/L0xRE-v1-Inkling-Mini-2-Low) has a **1,048,576-token context profile for 12 GB GPUs**. The profile uses D-LSA sparse attention, a `q4_0` KV cache, CPU-offloaded token embeddings, and a DFlash2 draft. v0.1.7 also fixes Inkling tool-call parsing for reordered arguments and avoids dispatching undeclared tool names.
-
-- **12 GB fit check:** v0.1.7 booted and generated on a Linux RTX 3060 with the 1M slot configured. GPU memory at the smoke-test sample was **11,135 MiB out of 12,288 MiB**. This was not a peak measurement or a million-token prompt. An earlier RTX 3060 test retrieved **3/3 text facts** and **2/2 image colors** from a **749,855-token** multimodal prompt.
-- **Near-1M retrieval:** The model card records a separate RTX 5090 test at **1,047,936 input tokens**, with **16/16** needle retrieval and **10.77 GB** peak VRAM. That result used the earlier v3 sparse map; it is not a v0.1.7 peak-VRAM result or a 3060 result.
-- **v0.1.7 speed highlights:** On an RTX 5090 running native Windows, Inkling averaged **274 tok/s** for short code decode and **168 tok/s** for short narrative decode (five runs each), and **4,837 tok/s** prefill at 10K (three runs). These are workload-specific results, not 1M-context speeds. At 250K, the single measured sample was **4,232 tok/s** prefill and **124 tok/s** decode. The 90K and 250K runs missed their historical speed targets.
-- **Build coverage:** Linux and native Windows archives are available for `sm86`, `sm89`, and `sm120`. Windows `sm86` and `sm89` are **build verified**, not GPU-tested. See the [release notes](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7) for per-target test status.
-
-Choose the archive for your OS and GPU, then follow the [Inkling Low quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md). The model, draft, and sparse map are separate from the runtime archive. Leave room in the context window for your response, and allow VRAM headroom for a display or other applications.
-
-## v0.1.7: V3 polished V2 Inkling Low
-
-**V3-polished quant — [L0xRE v2 Inkling Low](https://huggingface.co/YourHighnessLA/L0xRE-v2-Inkling-Mini-2-Low)** — `L0xRE-v3-beta-Inkling-Mini-2-Low.gguf` (9.88 GB, SHA-256 `5068028c27c0ea6c67c7d4778372a374f312f7bac47819b148804374c6d2f28b`). Same body and embedding layout as v1, with the output head refit and the V3 sparse-map polish.
-
-## v0.1.6 decode benchmarks
-
-### Short-prompt decode by card
-
-| GPU and platform | Narrative (tok/s) | Code (tok/s) | Workload |
-|---|---:|---:|---|
-| **RTX 3060 12 GB · Linux** | **54.7** | **98.4** | Transformer essay and Python quicksort |
-| RTX 3060 12 GB · Linux | 48.5 | 68.5 | Agent story and Python intervals |
-| RTX 4090 · Linux | 105.2 | 132.2 | Agent story and Python intervals |
-| RTX 5090 · WSL2 | 126.7 | 178.4 | Agent story and Python intervals |
-| RTX 5090 · Windows | 181.9 | 318.7 | Transformer essay and Python quicksort |
-
-The essay and quicksort rows share the same prompts. The three agent rows share a separate fixture with thinking enabled. [Prompt lengths and sample counts](docs/BENCHMARKS.md#peak-decode-by-card)
-
-### RTX 5090 decode at depth
-
-The native Windows benchmark added context before the transformer essay and Python quicksort instructions. Rates are in tokens/s.
-
-| Prompt tokens | Narrative decode | Code decode |
-|---:|---:|---:|
-| 32,768 | 120.1 | 235.0 |
-| 65,536 | 128.2 | 205.2 |
-| 131,072 | 122.6 | 233.8 |
-| 261,120 | 126.5 | 224.5 |
-
-Each long-prompt row shows one measured sample per workload. [Method and WSL2 comparison](docs/BENCHMARKS.md#v016-sparse)
-
-## v0.1.6 throughput by card
-
-| GPU and platform | Prompt tokens | Workload | Prefill (tok/s) | Decode (tok/s) |
-|---|---:|---|---:|---:|
-| RTX 3060 12 GB · Linux | 131,072 | Greedy continuation | 803 | 54.8 |
-| RTX 4090 · Linux | 131,700 | Needle retrieval | 2,472 | 136.6 |
-| RTX 5090 · WSL2 | 131,700 | Needle retrieval | 3,662 | 139.9 |
-| RTX 5090 · Windows | 131,072 | Quicksort | 3,809 | 233.8 |
-
-Decode varies with the workload. The RTX 4090 and WSL2 RTX 5090 rows use the same needle fixture. [Workloads and sample counts](docs/BENCHMARKS.md#throughput-by-card)
-
-<!-- Add this section back when the example is ready:
-## Made with L0xRE
--->
-
-## v0.1.5: L0xRE-V2-27b-Low
-
-v0.1.5 made **[L0xRE-V2-27b-Low](https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low)** the default model. The size and speed are the same as v1, and it is 24% closer to BF16 overall on a closed holdout, 29% closer on agentic text and 34% closer on code. The runtime fast-paths four more projection shapes for it, with no kernel changes.
-- **Coverage:** Linux sm86 is the RTX 3060 production build. Linux sm89 and sm120 and Windows sm120 were smoke-tested on RTX 4090 and 5090. Windows sm86/sm89 are build-verified.
-- **Updating:** `update.sh` / `update.cmd` downloads V2 next to v1 and keeps v1 for rollback.
-
-See the [v0.1.5 release notes](docs/V015-RELEASE.md). The earlier [v0.1.4 notes](docs/V014-RELEASE.md) still describe the runtime speed work.
+v0.1.7.2 fixes Qwen's speculative decode crash on RTX 30/40 cards and intermittent HTTP 500s on greedy requests. It also restores Qwen's sparse attention for long prompts. [Qwen fixes](docs/V0172-RELEASE.md#whats-fixed)
 
 ## Install
 
-You need an NVIDIA GPU with 12 GB or more (RTX 30, 40 or 50 series), a recent NVIDIA driver and about 25 GB of free disk. The download is about 11.5 GB. Setup installs Inkling Low with vision; add `-Profile qwen` / `--profile qwen` for Qwen F1, or `-NoVision` / `--no-vision` for text only.
+Use an NVIDIA RTX 30, 40, or 50 series GPU with at least 12 GB VRAM and a CUDA 13.3-compatible driver. Allow about 25 GB of free disk space for setup. The launcher downloads and verifies the chosen model and downloads the other profile's files on its first use.
 
-**Windows 10/11.** Needs native 64-bit Python 3.10+ (`winget install Python.Python.3.12`). Open a terminal in any folder and run:
+**Windows 10/11** requires native 64-bit Python 3.10 or newer.
 
-```bat
+```powershell
 curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
 .\install.cmd
 ```
 
-Then double-click **`start.cmd`** in the install folder. Setup prints where that is.
-
-**Linux or WSL2 (Ubuntu 24.04).** Needs Python 3.12+, `curl` and `zstd`. Run:
+**Linux or WSL2** requires Python 3.12+, `curl`, `zstd`, and glibc 2.39+ (Ubuntu 24.04 or newer).
 
 ```bash
 curl -fL -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh
 bash install-l0xre.sh
-~/L0xRE/start.sh
 ```
 
-**Without the installer:** download the archive for your OS and GPU from the [release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.2), extract it, and run `python3 launch.py` (Linux) or `py -3 .\launch.py` (Windows). See the [quickstart](docs/V0171-QUICKSTART.md).
+**Already installed?** In the install folder, run `update.cmd` on Windows or `./update.sh` on Linux to get the current shortcuts. The updater keeps your model files and settings.
 
-**Use it.** L0xRE serves an OpenAI-compatible API at **`http://127.0.0.1:8080/v1`**. The model name is **`Inkling-2-Mini`** (Inkling profile) or **`L0xRE-27b-Low`** (Qwen profile). Point any app or agent that accepts a custom OpenAI endpoint at it.
+## Start a model
 
-**Update** with `update.cmd` on Windows or `bash install-l0xre.sh --update` on Linux. An install made before v0.1.7.1 keeps the Qwen profile and its model files.
+Open one of these scripts in the install folder. Stop the running server before switching models.
 
-## Let your AI agent install it
+| Mode | Windows | Linux / WSL2 | What it starts |
+| --- | --- | --- | --- |
+| Inkling | `start-inkling.cmd` | `./start-inkling.sh` | Inkling Low V3 with a **1,048,576-token** slot |
+| Qwen | `start-qwen.cmd` | `./start-qwen.sh` | Qwen3.8-27B Low with a **262,144-token** slot |
+| Inkling, Very Low VRAM | `start-inkling-very-low-vram.cmd` | `./start-inkling-very-low-vram.sh` | Inkling with **524,288 tokens**, batch **1024**, microbatch **512** |
 
-Paste this to your AI agent:
+`start.cmd` and `start.sh` open the model selected during setup. The API is OpenAI-compatible at `http://127.0.0.1:8080/v1`. Use model ID `Inkling-2-Mini` or `L0xRE-27b-Low`.
 
-> Install L0xRE on this machine by following https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/main/docs/AGENT-INSTALL.md, then connect yourself to it.
+The Very Low VRAM shortcut keeps your vision setting. It saved **436 MiB** at peak in both `bench.sh` and a separate image test on a Linux RTX 4090. [Preset benchmark](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/pull/46)
 
-**`/uncensored` slash-command skill (Hermes, DeepSeek Harness, Claude Code, Codex):**
+## Useful launch flags
+
+- **Try batch 1024 / microbatch 1024.** Run `start-inkling.cmd --low-vram off` on Windows or `./start-inkling.sh --low-vram off` on Linux. The automatic 12 GB desktop fallback can reduce batch sizes when a display or other apps use VRAM.
+- **Use 1M context with batch 1024 / microbatch 512.** Start regular Inkling with the desktop fallback off, then pass `-ub 512` to the server. Use the commands below from the install folder.
+- **Change the API port** with `--port 8081`. Use `--dry-run` to inspect the launch command before starting the server.
+- **Run text only** with `--no-vision`. Vision already loads on demand for image requests.
+
+**Linux**
 
 ```bash
-npx skills add seanyourhighness/L0xRE-BeeLLama-Low --skill uncensored
+./start-inkling.sh --low-vram off -- -ub 512
 ```
 
-Or download `L0xRE-uncensored-skill.tar.gz` / `L0xRE-uncensored-skill.zip` from the [v0.1.6.5 release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.6.5) (see [skills/uncensored/SKILL.md](skills/uncensored/SKILL.md)). Supports `/uncensored`, `/uncensored on`, `/uncensored off`, and `/uncensored status` at runtime against `/l0xre/cvec`.
+**Windows PowerShell**
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& .\start.ps1 '--profile' 'inkling' '--low-vram' 'off' '--' '-ub' '512'"
+```
+
+## Measured speeds
+
+Rates are in tokens per second. The ~90K column measures prompts near that depth, so it shows how each setup performed on a long request.
+
+| GPU | Model and setup | Short decode | ~90K prefill / decode |
+| --- | --- | ---: | ---: |
+| RTX 3060 12 GB, Linux | Inkling, v0.1.7.2 live profile | 52 chat | 753 / 59 |
+| RTX 3060 12 GB, Linux | Qwen3.8-27B Low, v0.1.7.2 | 51 narrative / 96 code | 710 / 63 |
+| RTX 4070 Ti 12 GB, Windows with display | Inkling V3-beta, v0.1.7 field test | 110 narrative / 178 code | 2,450 / 93 |
+
+The 4070 Ti report used an earlier Inkling profile with a 1M slot. Its deepest measured prompt was 90,023 tokens. [RTX 4070 Ti field report](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/40) · [RTX 3060 benchmarks](docs/V0172-RELEASE.md#testing)
 
 ## More
 
-- [Benchmarks and method](docs/BENCHMARKS.md)
-- [Release notes](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases) and [all release details, qualification records and known limits](docs/DETAILS.md)
-- [Windows quickstart](docs/WINDOWS-QUICKSTART.md) and [installer options](install/README.md)
-- [Report your card's results](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/new/choose)
-- [Model checksums](MODEL-SHA256SUMS), [third-party notices](THIRD-PARTY-NOTICES.md) and [licenses](licenses/)
+[Agent setup](docs/AGENT-INSTALL.md) · [Benchmarks](docs/BENCHMARKS.md) · [`/uncensored` skill](skills/uncensored/SKILL.md) · [Model checksums](MODEL-SHA256SUMS) · [Licenses](licenses/) · [Report an issue](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/new/choose)
