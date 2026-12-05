@@ -332,6 +332,14 @@ $gpuRecords
         Assert-Install ($profileArgs -contains $modelRoot -and $profileArgs -contains '8194' -and $profileArgs -contains '--no-vision') "$shortcut.cmd lost installed settings"
         Assert-Install (($profileArgs[-2..-1] -join ' ') -eq '--low-vram on') "$shortcut.cmd lost extra arguments"
     }
+    $veryLow = Join-Path $profileDir 'start-inkling-very-low-vram.cmd'
+    $veryLowArgs = @((& $veryLow -DryRun --port 8195 | ConvertFrom-Json))
+    Assert-Install ($LASTEXITCODE -eq 0) 'Very Low VRAM shortcut failed'
+    Assert-Install ($veryLowArgs -contains '--print-command' -and $veryLowArgs -contains '--no-vision' -and $veryLowArgs -contains '8195') 'Very Low VRAM shortcut lost launcher options'
+    Assert-Install (($veryLowArgs[-11..-1] -join ' ') -eq '--profile inkling --low-vram off -- -b 1024 -ub 512 -c 524288') 'Very Low VRAM shortcut selected incorrect options'
+    $serverOptions = @('--', '--temp', '0.2')
+    $veryLowArgs = @((& (Join-Path $profileDir 'start-inkling-very-low-vram.ps1') @serverOptions | ConvertFrom-Json))
+    Assert-Install (($veryLowArgs[-2..-1] -join ' ') -eq '--temp 0.2') 'Very Low VRAM PowerShell helper lost server options'
     # The live v0.1 catalog is tested separately from the unchanged legacy matrix.
     foreach ($card in $matrix) {
         $selected = Get-InstallPlan $releaseCatalog $card $false ''

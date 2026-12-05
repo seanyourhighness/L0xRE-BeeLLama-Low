@@ -258,9 +258,21 @@ def kit_command(runtime, models_dir, plan, vision, port, profile):
 
 
 def sync_profile_shortcuts(install_dir, plan):
-    for profile in ("qwen", "inkling"):
-        shortcut = install_dir / f"start-{profile}.sh"
-        script = f'#!/usr/bin/env bash\nexec "$(dirname -- "${{BASH_SOURCE[0]}}")/start.sh" --profile {profile} "$@"\n'
+    scripts = {
+        f"start-{profile}.sh": f'#!/usr/bin/env bash\nexec "$(dirname -- "${{BASH_SOURCE[0]}}")/start.sh" --profile {profile} "$@"\n'
+        for profile in ("qwen", "inkling")
+    }
+    scripts["start-inkling-very-low-vram.sh"] = """#!/usr/bin/env bash
+launcher_args=()
+while (( $# )) && [[ "$1" != -- ]]; do
+    launcher_args+=("$1")
+    shift
+done
+if (( $# )); then shift; fi
+exec "$(dirname -- "${BASH_SOURCE[0]}")/start.sh" "${launcher_args[@]}" --profile inkling --low-vram off -- -b 1024 -ub 512 -c 524288 "$@"
+"""
+    for name, script in scripts.items():
+        shortcut = install_dir / name
         if is_v017(plan):
             if not shortcut.exists():
                 shortcut.write_text(script)
@@ -445,7 +457,7 @@ def main(argv=None):
                             options.profile or "inkling")
     print(f"Setup complete. Start: {shlex.quote(str(script))}\nCheck the launcher: {shlex.quote(str(script))} --dry-run\nAPI: http://127.0.0.1:{options.port}/v1")
     if is_v017(plan):
-        print("Choose a profile with start-qwen.sh or start-inkling.sh in the install directory.")
+        print("Model shortcuts: start-qwen.sh, start-inkling.sh, and start-inkling-very-low-vram.sh (512K context).")
     if options.runtime_only:
         print("Runtime-only setup: download the pinned models or rerun without --runtime-only before starting.")
     return 0

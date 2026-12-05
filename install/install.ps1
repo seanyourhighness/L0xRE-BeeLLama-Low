@@ -279,9 +279,25 @@ function Test-InstallCpu {
 }
 
 function Sync-InstallProfileShortcuts([string]$Root, $Plan) {
+    $scripts = @{}
     foreach ($profile in @('qwen','inkling')) {
-        $shortcut = Join-Path $Root "start-$profile.cmd"
-        $text = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start.ps1`" --profile $profile %*`r`nexit /b %ERRORLEVEL%`r`n"
+        $scripts["start-$profile.cmd"] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start.ps1`" --profile $profile %*`r`nexit /b %ERRORLEVEL%`r`n"
+    }
+    $scripts['start-inkling-very-low-vram.cmd'] = "@echo off`r`npowershell.exe -NoProfile -ExecutionPolicy Bypass -File `"%~dp0start-inkling-very-low-vram.ps1`" %*`r`nexit /b %ERRORLEVEL%`r`n"
+    $scripts['start-inkling-very-low-vram.ps1'] = @'
+param([switch]$DryRun)
+$ErrorActionPreference = 'Stop'
+$separator = [array]::IndexOf($args, '--')
+if ($separator -lt 0) { $separator = $args.Count }
+$options = @($args | Select-Object -First $separator) + @(
+    '--profile', 'inkling', '--low-vram', 'off', '--', '-b', '1024', '-ub', '512', '-c', '524288'
+) + @($args | Select-Object -Skip ($separator + 1))
+& (Join-Path $PSScriptRoot 'start.ps1') -DryRun:$DryRun @options
+if ($null -ne $LASTEXITCODE) { exit $LASTEXITCODE }
+'@
+    foreach ($entry in $scripts.GetEnumerator()) {
+        $shortcut = Join-Path $Root $entry.Key
+        $text = $entry.Value -replace '\r?\n', "`r`n"
         if ($Plan.package.launcher_style -eq 'v017') {
             if (-not (Test-Path -LiteralPath $shortcut)) {
                 [IO.File]::WriteAllText($shortcut, $text, [Text.Encoding]::ASCII)
@@ -523,7 +539,7 @@ function Invoke-L0xreInstall {
     $script = Write-InstallLauncher $root $runtime $modelRoot $plan ([bool]$Vision) $Port
     $startCmd = [IO.Path]::ChangeExtension($script, '.cmd')
     Write-Host "Setup complete. Start: double-click start.cmd in $(Split-Path -Parent $startCmd)"
-    if ($isV017) { Write-Host 'Choose a profile by double-clicking start-qwen.cmd or start-inkling.cmd.' }
+    if ($isV017) { Write-Host 'Model shortcuts: start-qwen.cmd, start-inkling.cmd, and start-inkling-very-low-vram.cmd (512K context).' }
     Write-Host "Check the launcher from PowerShell: & $(Quote-InstallString $startCmd) -DryRun"
     Write-Host "API: http://127.0.0.1:$Port/v1"
     if ($RuntimeOnly) { Write-Host 'Runtime-only setup: supply the pinned models or rerun without -RuntimeOnly before starting.' }
