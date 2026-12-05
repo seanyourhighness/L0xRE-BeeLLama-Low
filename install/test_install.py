@@ -210,6 +210,36 @@ class SelectionTests(unittest.TestCase):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_profile_shortcuts_select_model_and_follow_rollback(self):
+        with tempfile.TemporaryDirectory(prefix="l0xre install ") as temp:
+            root = Path(temp)
+            old, new = root / "old", root / "new"
+            old.mkdir()
+            new.mkdir()
+            (old / "payload").write_text("legacy runtime")
+            (old / "SHA256SUMS").write_text(installer.sha256(old / "payload") + "  payload\n")
+            (new / "launch.py").write_text(
+                "import json, sys\n"
+                "argv = sys.argv[1:]\n"
+                "print(json.dumps(argv))\n"
+            )
+            models = root / "models elsewhere"
+            installer.write_launcher(root, old, models, installer.make_plan(CATALOG, gpu()), False, 8191)
+            installer.write_launcher(root, new, models, installer.make_plan(RELEASE_CATALOG, gpu()), False, 8191)
+            for shortcut, profile in (("start.sh", "inkling"), ("start-qwen.sh", "qwen"),
+                                      ("start-inkling.sh", "inkling")):
+                argv = json.loads(subprocess.check_output(
+                    [str(root / shortcut), "--low-vram", "on"], text=True))
+                profile_flags = [i for i, flag in enumerate(argv) if flag == "--profile"]
+                self.assertEqual(argv[profile_flags[-1] + 1], profile)
+                self.assertEqual(argv[argv.index("--models-dir") + 1], str(models))
+                self.assertEqual(argv[argv.index("--port") + 1], "8191")
+                self.assertIn("--no-vision", argv)
+                self.assertEqual(argv[-2:], ["--low-vram", "on"])
+            self.assertEqual(installer.main(["--dir", str(root), "--rollback"]), 0)
+            self.assertFalse((root / "start-qwen.sh").exists())
+            self.assertFalse((root / "start-inkling.sh").exists())
+
     def test_update_preferences_and_verified_rollback(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

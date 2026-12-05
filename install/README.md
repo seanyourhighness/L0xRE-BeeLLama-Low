@@ -26,7 +26,16 @@ curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-L
 .\install.cmd
 ```
 
-`install.cmd` runs `install.ps1` for you, so PowerShell's execution policy never blocks it, and takes the same options. Start the server with `start.cmd` in the install folder (or double-click it); update with `update.cmd`.
+`install.cmd` runs `install.ps1` for you, so PowerShell's execution policy never blocks it, and takes the same options. Update with `update.cmd`.
+
+After installing or updating, open the launcher for the model you want:
+
+| Model | Windows | Linux / WSL2 |
+| --- | --- | --- |
+| Qwen | `start-qwen.cmd` | `./start-qwen.sh` |
+| Inkling | `start-inkling.cmd` | `./start-inkling.sh` |
+
+`start.cmd` and `start.sh` still open the profile selected during installation. Stop the current server before switching profiles. The launcher downloads any missing model files on first use.
 
 Options (Linux / Windows):
 
