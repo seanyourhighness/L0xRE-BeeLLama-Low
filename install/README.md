@@ -1,6 +1,6 @@
 # Guided L0xRE install
 
-The [public catalog](catalog.json) pins the current release (v0.1.7.1): six platform/architecture runtime archives, plus the model files for each profile, all by SHA-256.
+The [public catalog](catalog.json) pins the current release (v0.1.7.2): six platform/architecture runtime archives, plus the model files for each profile, all by SHA-256.
 
 Two profiles ship in every archive:
 

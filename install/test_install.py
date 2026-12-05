@@ -362,12 +362,12 @@ class IntegrationTests(unittest.TestCase):
 
 class PublishedV011CatalogTests(unittest.TestCase):
     def test_live_routes_cover_supported_presets_without_certifying_other_cards(self):
-        # v0.1.7.1: only GPUs that ran the exact release archive are certified (catalog certified_gpu_names)
+        # The corrected v0.1.7.2 profile was GPU-qualified on Linux RTX 4090.
         cards = [('sm86', 'NVIDIA GeForce RTX 3060', False),
                  ('sm86', 'NVIDIA GeForce RTX 3090', False),
-                 ('sm89', 'NVIDIA GeForce RTX 4090', False),
+                 ('sm89', 'NVIDIA GeForce RTX 4090', True),
                  ('sm89', 'NVIDIA GeForce RTX 4070 Ti', False),
-                 ('sm120', 'NVIDIA GeForce RTX 5090', True),
+                 ('sm120', 'NVIDIA GeForce RTX 5090', False),
                  ('sm120', 'NVIDIA GeForce RTX 5060 Ti', False)]
         for arch, name, qualified in cards:
             for memory in [12288, 16384, 32768]:
