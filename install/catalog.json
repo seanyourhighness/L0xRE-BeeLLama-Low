@@ -1,236 +1,538 @@
 {
-  "schema_version": 1,
-  "packages": {
-    "linux": {
-      "sm86": {
-        "filename": "L0xRE-v0.1.6.5-linux-sm86.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.6.5/L0xRE-v0.1.6.5-linux-sm86.tar.zst",
-        "sha256": "db86ccff019d7e19ff93897e426860e5cb54f37a6c151e8aaf33e25f9a539378",
-        "bytes": 695600616,
-        "status": "certified",
-        "min_memory_mib": 12000,
-        "gpu_name_contains": "",
-        "profile": "v0.1.6.5 (Sparse Defaults, Pooled Prefill & CLOCK Gather): 12GB, 256K context (tile 256 x top-k 16K + 11648 sink, pooled prefill, anchored generation, CLOCK gather v3, n-4 checkpoint, image-safe rollback, mask v2, Q8_0 vision + reclaim)",
-        "launcher": "tools/universal/v01-launch.py",
-        "launcher_style": "v01",
-        "memory_profiles": [
-          "12gb"
-        ],
-        "requires_projector": true,
-        "projector_model": "vision",
-        "projector_filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-        "install_reserve_bytes": 5000000000,
-        "certified_gpu_name_contains": "NVIDIA GeForce RTX 3060",
-        "certified_gpu_names": [
-          "NVIDIA GeForce RTX 3060"
-        ],
-        "hardware_validation_status": "validated_on_recorded_hardware",
-        "validation_scope": "v0.1.6.5: built cleanly from tagged source commit 82aca82da05343d549159ec1d6ec4ae1dc01a857; tile 256 x top-k 16K + 11648 sink, pooled prefill, anchored generation, CLOCK gather v3, n-4 checkpoint, image-safe rollback, mask v2, and bench.sh verified on RTX 3060 12 GB (11,175 MiB VRAM, 55.73/100.17 tok/s).",
-        "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.6.5",
-        "artifact_build_commit": "82aca82da05343d549159ec1d6ec4ae1dc01a857",
-        "manifest_sha256": "defb08b562254e9df05ecb923a0ae3503330311e20a236f34f0a38c811a2445e",
-        "sparse_map_model": "sparse_map"
-      },
-      "sm89": {
-        "filename": "L0xRE-v0.1.6.5-linux-sm89.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.6.5/L0xRE-v0.1.6.5-linux-sm89.tar.zst",
-        "sha256": "5cd5dec7afa07f77ea71cb33afccac2f93701a0838f990e3e0098fb173adb80b",
-        "bytes": 695600329,
-        "status": "certified",
-        "min_memory_mib": 12000,
-        "gpu_name_contains": "",
-        "profile": "v0.1.6.5 (Sparse Defaults, Pooled Prefill & CLOCK Gather): 12GB, 256K context (tile 256 x top-k 16K + 11648 sink, pooled prefill, anchored generation, CLOCK gather v3, n-4 checkpoint, image-safe rollback, mask v2, Q8_0 vision + reclaim)",
-        "launcher": "tools/universal/v01-launch.py",
-        "launcher_style": "v01",
-        "memory_profiles": [
-          "12gb"
-        ],
-        "requires_projector": true,
-        "projector_model": "vision",
-        "projector_filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-        "install_reserve_bytes": 5000000000,
-        "certified_gpu_name_contains": "NVIDIA GeForce RTX 4090",
-        "certified_gpu_names": [
-          "NVIDIA GeForce RTX 4090"
-        ],
-        "hardware_validation_status": "validated_on_recorded_hardware",
-        "validation_scope": "v0.1.6.5: built cleanly from tagged source commit 82aca82da05343d549159ec1d6ec4ae1dc01a857; sm86 kit carrying v0.1.6.5 sparse defaults, CLOCK gather v3, n-4 checkpoint, image-safe rollback, and mask v2.",
-        "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.6.5",
-        "artifact_build_commit": "82aca82da05343d549159ec1d6ec4ae1dc01a857",
-        "manifest_sha256": "2459ff6d52d7b6beeec9f6882ab61054a198d7139e95f7e9c62c951ad1eb8fce",
-        "sparse_map_model": "sparse_map"
-      },
-      "sm120": {
-        "filename": "L0xRE-v0.1.6.5-linux-sm120.tar.zst",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.6.5/L0xRE-v0.1.6.5-linux-sm120.tar.zst",
-        "sha256": "e7aa5a157aeed5e02e5e549dd5e36fe1a4ebd9acd794ba5dec85bb9a3d98120d",
-        "bytes": 646189334,
-        "status": "certified",
-        "min_memory_mib": 12000,
-        "gpu_name_contains": "",
-        "profile": "v0.1.6.5 (Sparse Defaults, Pooled Prefill & CLOCK Gather): 12GB, 256K context (tile 256 x top-k 16K + 11648 sink, pooled prefill, anchored generation, CLOCK gather v3, n-4 checkpoint, image-safe rollback, mask v2, Q8_0 vision + reclaim)",
-        "launcher": "tools/universal/v01-launch.py",
-        "launcher_style": "v01",
-        "memory_profiles": [
-          "12gb"
-        ],
-        "requires_projector": true,
-        "projector_model": "vision",
-        "projector_filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-        "install_reserve_bytes": 5000000000,
-        "certified_gpu_name_contains": "NVIDIA GeForce RTX 5090",
-        "certified_gpu_names": [
-          "NVIDIA GeForce RTX 5090"
-        ],
-        "hardware_validation_status": "validated_on_recorded_hardware",
-        "validation_scope": "v0.1.6.5: built cleanly from tagged source commit 82aca82da05343d549159ec1d6ec4ae1dc01a857; sparse defaults, CLOCK gather v3, Q8_0 vision reclaim, WebUI, and /l0xre/cvec toggle verified on RTX 5090.",
-        "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.6.5",
-        "artifact_build_commit": "82aca82da05343d549159ec1d6ec4ae1dc01a857",
-        "manifest_sha256": "e245662419435a826de22ceccb8790e47871f7a1ea84ba3e83c893fbf2ae5b22",
-        "sparse_map_model": "sparse_map"
-      }
-    },
-    "windows": {
-      "sm86": {
-        "filename": "L0xRE-v0.1.6.5-windows-sm86.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.6.5/L0xRE-v0.1.6.5-windows-sm86.zip",
-        "sha256": "49df09ae57cbdc856f906a65596113c935941dd12a1e667f8d89c24de0923fdb",
-        "bytes": 674853778,
-        "status": "build-verified",
-        "min_memory_mib": 12000,
-        "gpu_name_contains": "",
-        "profile": "v0.1.6.5 (Sparse Defaults, Pooled Prefill & CLOCK Gather), 12 GB profile, 256K context (tile 256 x top-k 16K + 11648 sink, pooled prefill, anchored generation, CLOCK gather v3, n-4 checkpoint, image-safe rollback, mask v2, Q8_0 vision + reclaim)",
-        "launcher": "start.ps1",
-        "launcher_style": "rc5d-kit",
-        "memory_profiles": [
-          "12gb"
-        ],
-        "requires_projector": true,
-        "projector_model": "vision",
-        "projector_filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-        "install_reserve_bytes": 5000000000,
-        "certified_gpu_name_contains": "",
-        "certified_gpu_names": [],
-        "hardware_validation_status": "build-verified; no matching hardware run",
-        "validation_scope": "v0.1.6.5: native Windows host + CUDA build from 82aca82da05343d549159ec1d6ec4ae1dc01a857 with sparse defaults, CLOCK gather v3 (l0xre_sparse_gather_claim3/fill3/copy3), n-4 checkpoint, image-safe rollback, mask v2, and ZIP integrity verified.",
-        "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.6.5",
-        "artifact_build_commit": "82aca82da05343d549159ec1d6ec4ae1dc01a857",
-        "manifest_sha256": "7a6bceef06c069ec415a1ddbeefd847b2d946f95f661f1c8747f6e0803d9cc4d",
-        "sparse_map_model": "sparse_map"
-      },
-      "sm89": {
-        "filename": "L0xRE-v0.1.6.5-windows-sm89.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.6.5/L0xRE-v0.1.6.5-windows-sm89.zip",
-        "sha256": "cd424ba5e48087f4352985b8fdaddae4e6380bac0e57494add845a90556d1a40",
-        "bytes": 672904521,
-        "status": "build-verified",
-        "min_memory_mib": 12000,
-        "gpu_name_contains": "",
-        "profile": "v0.1.6.5 (Sparse Defaults, Pooled Prefill & CLOCK Gather), 12 GB profile, 256K context (tile 256 x top-k 16K + 11648 sink, pooled prefill, anchored generation, CLOCK gather v3, n-4 checkpoint, image-safe rollback, mask v2, Q8_0 vision + reclaim)",
-        "launcher": "start.ps1",
-        "launcher_style": "rc5d-kit",
-        "memory_profiles": [
-          "12gb"
-        ],
-        "requires_projector": true,
-        "projector_model": "vision",
-        "projector_filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-        "install_reserve_bytes": 5000000000,
-        "certified_gpu_name_contains": "",
-        "certified_gpu_names": [],
-        "hardware_validation_status": "build-verified; no matching hardware run",
-        "validation_scope": "v0.1.6.5: native Windows host + CUDA build from 82aca82da05343d549159ec1d6ec4ae1dc01a857 with sparse defaults, CLOCK gather v3 (l0xre_sparse_gather_claim3/fill3/copy3), n-4 checkpoint, image-safe rollback, mask v2, and ZIP integrity verified.",
-        "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.6.5",
-        "artifact_build_commit": "82aca82da05343d549159ec1d6ec4ae1dc01a857",
-        "manifest_sha256": "7500b0be1c1f8f06fc511d4b62d0d644a704c2948a3489d3aea9d9e9ff3673a3",
-        "sparse_map_model": "sparse_map"
-      },
-      "sm120": {
-        "filename": "L0xRE-v0.1.6.5-windows-sm120.zip",
-        "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.6.5/L0xRE-v0.1.6.5-windows-sm120.zip",
-        "sha256": "71ec95718a027b1d1022c6a9cf52b6f19e0aa274c62285e79483ea318733e32a",
-        "bytes": 706032188,
-        "status": "certified",
-        "min_memory_mib": 12000,
-        "gpu_name_contains": "",
-        "profile": "v0.1.6.5 (Sparse Defaults, Pooled Prefill & CLOCK Gather), 12 GB profile, 256K context (tile 256 x top-k 16K + 11648 sink, pooled prefill, anchored generation, CLOCK gather v3, n-4 checkpoint, image-safe rollback, mask v2, Q8_0 vision + reclaim)",
-        "launcher": "start.ps1",
-        "launcher_style": "rc5d-kit",
-        "memory_profiles": [
-          "12gb"
-        ],
-        "requires_projector": true,
-        "projector_model": "vision",
-        "projector_filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-        "install_reserve_bytes": 5000000000,
-        "certified_gpu_name_contains": "NVIDIA GeForce RTX 5090",
-        "certified_gpu_names": [
-          "NVIDIA GeForce RTX 5090"
-        ],
-        "hardware_validation_status": "validated_on_recorded_hardware",
-        "validation_scope": "v0.1.6.5: native Windows host + CUDA build from 82aca82da05343d549159ec1d6ec4ae1dc01a857 with sparse defaults, CLOCK gather v3, Q8_0 vision + reclaim, WebUI, /l0xre/cvec toggle, and RTX 5090 inference verified.",
-        "gpu_selector_adapter": false,
-        "artifact_build_tag": "l0xre-v0.1.6.5",
-        "artifact_build_commit": "82aca82da05343d549159ec1d6ec4ae1dc01a857",
-        "manifest_sha256": "b9bc7fc907f589095153d692fd2c2a4587fdaf8159d266c28ffc5031b78057a3",
-        "sparse_map_model": "sparse_map"
-      }
-    }
-  },
-  "models": {
-    "target": {
-      "filename": "L0xRE-V2-27b-Low.gguf",
-      "bytes": 8619127680,
-      "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459",
-      "url": "https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low/resolve/18367e1eda5cd532887ca40ad0007417d95f36b6/L0xRE-V2-27b-Low.gguf"
-    },
-    "draft": {
-      "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
-      "bytes": 1143006816,
-      "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd",
-      "url": "https://huggingface.co/YourHighnessLA/L0xRE-27b-Low/resolve/9b74c81c19f8372888c2968b5334f42b0354d8b1/Qwen3.8-27B-DFlash2-Q4_K_M.gguf"
-    },
-    "vision": {
-      "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
-      "bytes": 629247008,
-      "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb",
-      "url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/resolve/71bc7b627595dc8a91039addd9c791ae548d6747/mmproj-Qwen3.8-27B-Q8_0.gguf"
-    },
-    "vision_v01": {
-      "filename": "mmproj-Qwen3.8-27B-Q5_K-MIX.gguf",
-      "bytes": 347213792,
-      "sha256": "023c9b484ba6c2c22dd64623cfe286dd4a888170e68bfad6745957e4bd045c8f",
-      "url": "https://huggingface.co/HermiHg/Qwen3.8-27B-mmproj-Q5_K-MIX-GGUF/resolve/dbf78ac52891f19cf175abb8813997267adb0e92/mmproj-Qwen3.8-27B-Q5_K-MIX.gguf",
-      "source_repo": "HermiHg/Qwen3.8-27B-mmproj-Q5_K-MIX-GGUF",
-      "source_revision": "dbf78ac52891f19cf175abb8813997267adb0e92",
-      "license": "apache-2.0"
-    },
-    "sparse_map": {
-      "filename": "qwen38-dlsa-d2048.l0xmap",
-      "bytes": 6291540,
-      "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68",
-      "url": "https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low/resolve/54f6a3f9700071a9343d19a166e0e0e4f29cdf7f/qwen38-dlsa-d2048.l0xmap"
-    }
-  },
-  "hardware_target": {
-    "series": [
-      "RTX 30",
-      "RTX 40",
-      "RTX 50"
+ "schema_version": 1,
+ "packages": {
+  "linux": {
+   "sm86": {
+    "filename": "L0xRE-v0.1.7.1-linux-sm86.tar.zst",
+    "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.7.1/L0xRE-v0.1.7.1-linux-sm86.tar.zst",
+    "sha256": "eb4db1041e3c3f84a3c93d13d13fe52620cb89278f6c0d8b405f630d19b86484",
+    "bytes": 1091936429,
+    "status": "certified",
+    "min_memory_mib": 12000,
+    "gpu_name_contains": "",
+    "profile": "v0.1.7.1: Inkling V3 polished (1M slot, Q6_K DFlash2, v5c D-LSA, sink 18432, on-demand Q8_0 vision) or Qwen F1 (256K, Q4_0 KV, sink 16384, on-demand vision); 12 GB desktop fallback",
+    "launcher": "launch.py",
+    "launcher_style": "v017",
+    "memory_profiles": [
+     "12gb"
     ],
-    "minimum_vram_mib_per_gpu": 12000
+    "requires_projector": false,
+    "install_reserve_bytes": 5000000000,
+    "model_assets": {
+     "inkling": [
+      {
+       "key": "model",
+       "filename": "L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf",
+       "bytes": 9918529952,
+       "sha256": "dbd59cf2fc52df40a207b87a75b96c5ea114178a3aa4d96632835d62981d2cbd"
+      },
+      {
+       "key": "draft",
+       "filename": "Inkling-2-Mini-DFlash2-Q6_K.gguf",
+       "bytes": 417955648,
+       "sha256": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "inkling2_dlsa_v5c_d256.bin",
+       "bytes": 16777268,
+       "sha256": "cd6ec87e787a9d16ad773675a189711e128e355f93157a4656fe027492952879"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+       "bytes": 345910944,
+       "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+     ],
+     "qwen": [
+      {
+       "key": "model",
+       "filename": "L0xRE-V2-27b-Low.gguf",
+       "bytes": 8619127680,
+       "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459"
+      },
+      {
+       "key": "draft",
+       "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
+       "bytes": 1143006816,
+       "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "qwen38-dlsa-d2048.l0xmap",
+       "bytes": 6291540,
+       "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+       "bytes": 629247008,
+       "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+      }
+     ]
+    },
+    "certified_gpu_name_contains": "",
+    "certified_gpu_names": [],
+    "hardware_validation_status": "build_verified",
+    "validation_scope": "v0.1.7.1 linux sm86. Inkling: Build verified; this profile and these assets run on the RTX 3060 reference system (v0.1.7 binaries). Qwen: Build verified.",
+    "gpu_selector_adapter": false,
+    "artifact_build_tag": "l0xre-v0.1.7.1",
+    "artifact_build_commit": "b836ef1f2f16aab6191affc52ba91919fa866325",
+    "manifest_sha256": "c944695df14cf7d108166948370b3a01236e3fb6432b2896075953b347582351"
+   },
+   "sm89": {
+    "filename": "L0xRE-v0.1.7.1-linux-sm89.tar.zst",
+    "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.7.1/L0xRE-v0.1.7.1-linux-sm89.tar.zst",
+    "sha256": "3bb635dad30af7d900bfd2d71b2ef79555a4f7afce27efdb0622a77e9cb47bf1",
+    "bytes": 1248151656,
+    "status": "certified",
+    "min_memory_mib": 12000,
+    "gpu_name_contains": "",
+    "profile": "v0.1.7.1: Inkling V3 polished (1M slot, Q6_K DFlash2, v5c D-LSA, sink 18432, on-demand Q8_0 vision) or Qwen F1 (256K, Q4_0 KV, sink 16384, on-demand vision); 12 GB desktop fallback",
+    "launcher": "launch.py",
+    "launcher_style": "v017",
+    "memory_profiles": [
+     "12gb"
+    ],
+    "requires_projector": false,
+    "install_reserve_bytes": 5000000000,
+    "model_assets": {
+     "inkling": [
+      {
+       "key": "model",
+       "filename": "L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf",
+       "bytes": 9918529952,
+       "sha256": "dbd59cf2fc52df40a207b87a75b96c5ea114178a3aa4d96632835d62981d2cbd"
+      },
+      {
+       "key": "draft",
+       "filename": "Inkling-2-Mini-DFlash2-Q6_K.gguf",
+       "bytes": 417955648,
+       "sha256": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "inkling2_dlsa_v5c_d256.bin",
+       "bytes": 16777268,
+       "sha256": "cd6ec87e787a9d16ad773675a189711e128e355f93157a4656fe027492952879"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+       "bytes": 345910944,
+       "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+     ],
+     "qwen": [
+      {
+       "key": "model",
+       "filename": "L0xRE-V2-27b-Low.gguf",
+       "bytes": 8619127680,
+       "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459"
+      },
+      {
+       "key": "draft",
+       "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
+       "bytes": 1143006816,
+       "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "qwen38-dlsa-d2048.l0xmap",
+       "bytes": 6291540,
+       "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+       "bytes": 629247008,
+       "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+      }
+     ]
+    },
+    "certified_gpu_name_contains": "",
+    "certified_gpu_names": [],
+    "hardware_validation_status": "build_verified",
+    "validation_scope": "v0.1.7.1 linux sm89. Inkling: Build verified. Qwen: Build verified.",
+    "gpu_selector_adapter": false,
+    "artifact_build_tag": "l0xre-v0.1.7.1",
+    "artifact_build_commit": "b836ef1f2f16aab6191affc52ba91919fa866325",
+    "manifest_sha256": "58596c472973f2ff6286e389db414016367a90f22a6af94bd0eda03dd1c5db67"
+   },
+   "sm120": {
+    "filename": "L0xRE-v0.1.7.1-linux-sm120.tar.zst",
+    "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.7.1/L0xRE-v0.1.7.1-linux-sm120.tar.zst",
+    "sha256": "fc3fdbf5b151482a232d7870b67c79ed3eccb6d21e2dd89dfe2994f9cd847731",
+    "bytes": 603742802,
+    "status": "certified",
+    "min_memory_mib": 12000,
+    "gpu_name_contains": "",
+    "profile": "v0.1.7.1: Inkling V3 polished (1M slot, Q6_K DFlash2, v5c D-LSA, sink 18432, on-demand Q8_0 vision) or Qwen F1 (256K, Q4_0 KV, sink 16384, on-demand vision); 12 GB desktop fallback",
+    "launcher": "launch.py",
+    "launcher_style": "v017",
+    "memory_profiles": [
+     "12gb"
+    ],
+    "requires_projector": false,
+    "install_reserve_bytes": 5000000000,
+    "model_assets": {
+     "inkling": [
+      {
+       "key": "model",
+       "filename": "L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf",
+       "bytes": 9918529952,
+       "sha256": "dbd59cf2fc52df40a207b87a75b96c5ea114178a3aa4d96632835d62981d2cbd"
+      },
+      {
+       "key": "draft",
+       "filename": "Inkling-2-Mini-DFlash2-Q6_K.gguf",
+       "bytes": 417955648,
+       "sha256": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "inkling2_dlsa_v5c_d256.bin",
+       "bytes": 16777268,
+       "sha256": "cd6ec87e787a9d16ad773675a189711e128e355f93157a4656fe027492952879"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+       "bytes": 345910944,
+       "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+     ],
+     "qwen": [
+      {
+       "key": "model",
+       "filename": "L0xRE-V2-27b-Low.gguf",
+       "bytes": 8619127680,
+       "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459"
+      },
+      {
+       "key": "draft",
+       "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
+       "bytes": 1143006816,
+       "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "qwen38-dlsa-d2048.l0xmap",
+       "bytes": 6291540,
+       "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+       "bytes": 629247008,
+       "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+      }
+     ]
+    },
+    "certified_gpu_name_contains": "",
+    "certified_gpu_names": [
+     "NVIDIA GeForce RTX 5090"
+    ],
+    "hardware_validation_status": "validated_on_recorded_hardware",
+    "validation_scope": "v0.1.7.1 linux sm120. Inkling: RTX 5090 (WSL2): installer + start.sh, smoke/tool/vision/long-input probe, 8/8 retrieval at 100K and 200K, interleaved decode A/B vs v0.1.7 within 2%, simulated 12 GB card (20.3 GB ballast) passed. Qwen: RTX 5090 (WSL2): smoke/tool/vision/long-input probe, 8/8 retrieval at 100K and 200K, simulated 12 GB card passed.",
+    "gpu_selector_adapter": false,
+    "artifact_build_tag": "l0xre-v0.1.7.1",
+    "artifact_build_commit": "b836ef1f2f16aab6191affc52ba91919fa866325",
+    "manifest_sha256": "48595a61c9241fd5633aadf7832e60cb14a91a8a9aea1ae6bccd7ea6d58ceaf2"
+   }
   },
-  "release": "l0xre-v0.1.6.5",
-  "release_source_commit": "82aca82da05343d549159ec1d6ec4ae1dc01a857",
-  "measured_platforms": [
-    "linux/sm86/12gb",
-    "linux/sm89/12gb",
-    "windows/sm120/12gb",
-    "wsl/sm120/12gb"
-  ]
+  "windows": {
+   "sm86": {
+    "filename": "L0xRE-v0.1.7.1-windows-sm86.zip",
+    "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.7.1/L0xRE-v0.1.7.1-windows-sm86.zip",
+    "sha256": "81603d3d9fd4830c426decc1cecd78176603ec779a582ce83efc143c72a08235",
+    "bytes": 609620027,
+    "status": "certified",
+    "min_memory_mib": 12000,
+    "gpu_name_contains": "",
+    "profile": "v0.1.7.1: Inkling V3 polished (1M slot, Q6_K DFlash2, v5c D-LSA, sink 18432, on-demand Q8_0 vision) or Qwen F1 (256K, Q4_0 KV, sink 16384, on-demand vision); 12 GB desktop fallback",
+    "launcher": "launch.py",
+    "launcher_style": "v017",
+    "memory_profiles": [
+     "12gb"
+    ],
+    "requires_projector": false,
+    "install_reserve_bytes": 5000000000,
+    "model_assets": {
+     "inkling": [
+      {
+       "key": "model",
+       "filename": "L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf",
+       "bytes": 9918529952,
+       "sha256": "dbd59cf2fc52df40a207b87a75b96c5ea114178a3aa4d96632835d62981d2cbd"
+      },
+      {
+       "key": "draft",
+       "filename": "Inkling-2-Mini-DFlash2-Q6_K.gguf",
+       "bytes": 417955648,
+       "sha256": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "inkling2_dlsa_v5c_d256.bin",
+       "bytes": 16777268,
+       "sha256": "cd6ec87e787a9d16ad773675a189711e128e355f93157a4656fe027492952879"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+       "bytes": 345910944,
+       "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+     ],
+     "qwen": [
+      {
+       "key": "model",
+       "filename": "L0xRE-V2-27b-Low.gguf",
+       "bytes": 8619127680,
+       "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459"
+      },
+      {
+       "key": "draft",
+       "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
+       "bytes": 1143006816,
+       "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "qwen38-dlsa-d2048.l0xmap",
+       "bytes": 6291540,
+       "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+       "bytes": 629247008,
+       "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+      }
+     ]
+    },
+    "certified_gpu_name_contains": "",
+    "certified_gpu_names": [],
+    "hardware_validation_status": "build_verified",
+    "validation_scope": "v0.1.7.1 windows sm86. Inkling: Build verified. Qwen: Build verified.",
+    "gpu_selector_adapter": false,
+    "artifact_build_tag": "l0xre-v0.1.7.1",
+    "artifact_build_commit": "b836ef1f2f16aab6191affc52ba91919fa866325",
+    "manifest_sha256": "048b6f7026709df8dfadb653462d4411fac5a1f34522bd5707abc25d0105cd0e"
+   },
+   "sm89": {
+    "filename": "L0xRE-v0.1.7.1-windows-sm89.zip",
+    "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.7.1/L0xRE-v0.1.7.1-windows-sm89.zip",
+    "sha256": "937aea1c6a66ac81a2803897b34717481cc14323c425a7a2bcf82df0efb2d24e",
+    "bytes": 767363709,
+    "status": "certified",
+    "min_memory_mib": 12000,
+    "gpu_name_contains": "",
+    "profile": "v0.1.7.1: Inkling V3 polished (1M slot, Q6_K DFlash2, v5c D-LSA, sink 18432, on-demand Q8_0 vision) or Qwen F1 (256K, Q4_0 KV, sink 16384, on-demand vision); 12 GB desktop fallback",
+    "launcher": "launch.py",
+    "launcher_style": "v017",
+    "memory_profiles": [
+     "12gb"
+    ],
+    "requires_projector": false,
+    "install_reserve_bytes": 5000000000,
+    "model_assets": {
+     "inkling": [
+      {
+       "key": "model",
+       "filename": "L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf",
+       "bytes": 9918529952,
+       "sha256": "dbd59cf2fc52df40a207b87a75b96c5ea114178a3aa4d96632835d62981d2cbd"
+      },
+      {
+       "key": "draft",
+       "filename": "Inkling-2-Mini-DFlash2-Q6_K.gguf",
+       "bytes": 417955648,
+       "sha256": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "inkling2_dlsa_v5c_d256.bin",
+       "bytes": 16777268,
+       "sha256": "cd6ec87e787a9d16ad773675a189711e128e355f93157a4656fe027492952879"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+       "bytes": 345910944,
+       "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+     ],
+     "qwen": [
+      {
+       "key": "model",
+       "filename": "L0xRE-V2-27b-Low.gguf",
+       "bytes": 8619127680,
+       "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459"
+      },
+      {
+       "key": "draft",
+       "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
+       "bytes": 1143006816,
+       "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "qwen38-dlsa-d2048.l0xmap",
+       "bytes": 6291540,
+       "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+       "bytes": 629247008,
+       "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+      }
+     ]
+    },
+    "certified_gpu_name_contains": "",
+    "certified_gpu_names": [],
+    "hardware_validation_status": "build_verified",
+    "validation_scope": "v0.1.7.1 windows sm89. Inkling: Build verified; same assets field-tested with v0.1.7 on an RTX 4070 Ti (issue #40). Qwen: Build verified.",
+    "gpu_selector_adapter": false,
+    "artifact_build_tag": "l0xre-v0.1.7.1",
+    "artifact_build_commit": "b836ef1f2f16aab6191affc52ba91919fa866325",
+    "manifest_sha256": "8aa5387a9325e9922d50333d96d3b57d41919163e95e3c275800eb542affb901"
+   },
+   "sm120": {
+    "filename": "L0xRE-v0.1.7.1-windows-sm120.zip",
+    "url": "https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/download/l0xre-v0.1.7.1/L0xRE-v0.1.7.1-windows-sm120.zip",
+    "sha256": "93db90fbdefc48ef9e3f677ece76819204f4032ea15014d7b6ae5d525553d100",
+    "bytes": 639032795,
+    "status": "certified",
+    "min_memory_mib": 12000,
+    "gpu_name_contains": "",
+    "profile": "v0.1.7.1: Inkling V3 polished (1M slot, Q6_K DFlash2, v5c D-LSA, sink 18432, on-demand Q8_0 vision) or Qwen F1 (256K, Q4_0 KV, sink 16384, on-demand vision); 12 GB desktop fallback",
+    "launcher": "launch.py",
+    "launcher_style": "v017",
+    "memory_profiles": [
+     "12gb"
+    ],
+    "requires_projector": false,
+    "install_reserve_bytes": 5000000000,
+    "model_assets": {
+     "inkling": [
+      {
+       "key": "model",
+       "filename": "L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf",
+       "bytes": 9918529952,
+       "sha256": "dbd59cf2fc52df40a207b87a75b96c5ea114178a3aa4d96632835d62981d2cbd"
+      },
+      {
+       "key": "draft",
+       "filename": "Inkling-2-Mini-DFlash2-Q6_K.gguf",
+       "bytes": 417955648,
+       "sha256": "fae430c3eb89704cc786768121f0e0b88929e4c41ad90fbd794152f75cd4fe6d"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "inkling2_dlsa_v5c_d256.bin",
+       "bytes": 16777268,
+       "sha256": "cd6ec87e787a9d16ad773675a189711e128e355f93157a4656fe027492952879"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+       "bytes": 345910944,
+       "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+     ],
+     "qwen": [
+      {
+       "key": "model",
+       "filename": "L0xRE-V2-27b-Low.gguf",
+       "bytes": 8619127680,
+       "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459"
+      },
+      {
+       "key": "draft",
+       "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
+       "bytes": 1143006816,
+       "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd"
+      },
+      {
+       "key": "sparse_map",
+       "filename": "qwen38-dlsa-d2048.l0xmap",
+       "bytes": 6291540,
+       "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68"
+      },
+      {
+       "key": "mmproj",
+       "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+       "bytes": 629247008,
+       "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+      }
+     ]
+    },
+    "certified_gpu_name_contains": "",
+    "certified_gpu_names": [
+     "NVIDIA GeForce RTX 5090"
+    ],
+    "hardware_validation_status": "validated_on_recorded_hardware",
+    "validation_scope": "v0.1.7.1 windows sm120. Inkling: Native RTX 5090: install.ps1 + start.cmd, smoke/tool/vision/long-input probe, 8/8 retrieval at 100K. Qwen: Build verified; same Qwen profile as Linux sm120.",
+    "gpu_selector_adapter": false,
+    "artifact_build_tag": "l0xre-v0.1.7.1",
+    "artifact_build_commit": "b836ef1f2f16aab6191affc52ba91919fa866325",
+    "manifest_sha256": "8e571df5aef84cd3d43c0a43f406e8063759f73ffbc133b05b35c9acd634ee12"
+   }
+  }
+ },
+ "models": {
+  "target": {
+   "filename": "L0xRE-V2-27b-Low.gguf",
+   "bytes": 8619127680,
+   "sha256": "8eb326fddc73abae8ab26ae1c33fdeafd9d773c2702836a9fed77339bc537459",
+   "url": "https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low/resolve/18367e1eda5cd532887ca40ad0007417d95f36b6/L0xRE-V2-27b-Low.gguf"
+  },
+  "draft": {
+   "filename": "Qwen3.8-27B-DFlash2-Q4_K_M.gguf",
+   "bytes": 1143006816,
+   "sha256": "1a25c56858e1ebe93f2718ac1d49d1151f9323325c1bbfd6209370f4db131ebd",
+   "url": "https://huggingface.co/YourHighnessLA/L0xRE-27b-Low/resolve/9b74c81c19f8372888c2968b5334f42b0354d8b1/Qwen3.8-27B-DFlash2-Q4_K_M.gguf"
+  },
+  "vision": {
+   "filename": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+   "bytes": 629247008,
+   "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb",
+   "url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/resolve/71bc7b627595dc8a91039addd9c791ae548d6747/mmproj-Qwen3.8-27B-Q8_0.gguf"
+  },
+  "vision_v01": {
+   "filename": "mmproj-Qwen3.8-27B-Q5_K-MIX.gguf",
+   "bytes": 347213792,
+   "sha256": "023c9b484ba6c2c22dd64623cfe286dd4a888170e68bfad6745957e4bd045c8f",
+   "url": "https://huggingface.co/HermiHg/Qwen3.8-27B-mmproj-Q5_K-MIX-GGUF/resolve/dbf78ac52891f19cf175abb8813997267adb0e92/mmproj-Qwen3.8-27B-Q5_K-MIX.gguf",
+   "source_repo": "HermiHg/Qwen3.8-27B-mmproj-Q5_K-MIX-GGUF",
+   "source_revision": "dbf78ac52891f19cf175abb8813997267adb0e92",
+   "license": "apache-2.0"
+  },
+  "sparse_map": {
+   "filename": "qwen38-dlsa-d2048.l0xmap",
+   "bytes": 6291540,
+   "sha256": "e2c93fe793a1799f31a387d7d5c0513bd241ff305261312b3a7d7756b3682d68",
+   "url": "https://huggingface.co/YourHighnessLA/L0xRE-V2-27b-Low/resolve/54f6a3f9700071a9343d19a166e0e0e4f29cdf7f/qwen38-dlsa-d2048.l0xmap"
+  }
+ },
+ "hardware_target": {
+  "series": [
+   "RTX 30",
+   "RTX 40",
+   "RTX 50"
+  ],
+  "minimum_vram_mib_per_gpu": 12000
+ },
+ "release": "l0xre-v0.1.7.1",
+ "release_source_commit": "b836ef1f2f16aab6191affc52ba91919fa866325",
+ "measured_platforms": [
+  "linux/sm86/12gb",
+  "linux/sm89/12gb",
+  "windows/sm120/12gb",
+  "wsl/sm120/12gb"
+ ]
 }

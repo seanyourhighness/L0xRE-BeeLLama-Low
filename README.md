@@ -18,11 +18,19 @@
 # Uncensored On-Demand
 # Inkling Low · Up to 1M Context · 12 GB Profile
 
-**L0xRE v0.1.7 adds Inkling Low alongside Qwen F1 in one Linux and native Windows runtime.**
+**L0xRE v0.1.7.1: Inkling Low and Qwen F1 in one Linux and native Windows runtime, with a one-command installer that downloads and verifies everything.**
 
-**[⬇ Download v0.1.7](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7)** · **[Inkling Low quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md)** · **[Install](#install)**
+**[⬇ Download v0.1.7.1](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.1)** · **[Quickstart](docs/V0171-QUICKSTART.md)** · **[Install](#install)** · **[What's fixed](docs/V0171-RELEASE.md)**
 
 </div>
+
+## v0.1.7.1: setup fixes, verified downloads, the 3060 profile everywhere
+
+- **One command installs and starts it.** The launcher downloads the model, DFlash2 draft, sparse map and vision projector, checks every SHA-256, resumes interrupted downloads, and prints each file's state.
+- **Inkling defaults to V3 polished** with the Q6_K draft, v5c sparse map and Q8_0 vision: the configuration in service on the RTX 3060 12 GB reference system.
+- **Fixed:** "Failed to process regex" and crashes on long prompts, `failed to find ggml_backend_init` on Windows, the draft and vision projector not being downloaded, out-of-memory on 12 GB cards that drive a desktop, a backend-sampling abort, and Windows PowerShell 5.1 installer errors. Vision now loads on demand, and settings survive updates.
+- **Keep your system prompt inside the sparse sink:** 18,432 tokens (Inkling) or 16,384 (Qwen). Raise it with `--sink`.
+- **Tested on the final archives (RTX 5090):** 8/8 needle retrieval at 100K and 200K for both profiles on Linux, and 8/8 at 100K for Inkling on native Windows. Decode was within 2% of v0.1.7. Both profiles also passed on a simulated 12 GB card. Full results are in the [release notes](docs/V0171-RELEASE.md).
 
 ## v0.1.7: Inkling Low with a 1M-token context
 
@@ -91,36 +99,34 @@ See the [v0.1.5 release notes](docs/V015-RELEASE.md). The earlier [v0.1.4 notes]
 
 ## Install
 
-**For v0.1.7 and Inkling Low:** Download the [v0.1.7 runtime archive](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7) for your platform and follow its [quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md). The v0.1.7 archives include the Inkling Low and Qwen F1 launch profiles.
+You need an NVIDIA GPU with 12 GB or more (RTX 30, 40 or 50 series), a recent NVIDIA driver and about 25 GB of free disk. The download is about 11.5 GB. Setup installs Inkling Low with vision; add `-Profile qwen` / `--profile qwen` for Qwen F1, or `-NoVision` / `--no-vision` for text only.
 
-### Existing Qwen installer (v0.1.6.5)
-
-You need an NVIDIA GPU with 12 GB or more (RTX 30, 40 or 50 series), a recent NVIDIA driver and about 20 GB of free disk. The download is about 11 GB.
-
-**Windows 10/11.** Open a terminal in any folder and run:
+**Windows 10/11.** Needs native 64-bit Python 3.10+ (`winget install Python.Python.3.12`). Open a terminal in any folder and run:
 
 ```bat
 curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.cmd
-.\install.cmd -Vision
+.\install.cmd
 ```
 
 Then double-click **`start.cmd`** in the install folder. Setup prints where that is.
 
-**Linux or WSL2 (Ubuntu 24.04).** Needs Python 3.12+, `curl`, `zstd` and `numactl`. Run:
+**Linux or WSL2 (Ubuntu 24.04).** Needs Python 3.12+, `curl` and `zstd`. Run:
 
 ```bash
 curl -fL -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh
-bash install-l0xre.sh --vision
+bash install-l0xre.sh
 ~/L0xRE/start.sh
 ```
 
-**Use it.** L0xRE serves an OpenAI-compatible API at **`http://127.0.0.1:8080/v1`** with the model name **`L0xRE-27b-Low`**. Point any app or agent that accepts a custom OpenAI endpoint at it.
+**Without the installer:** download the archive for your OS and GPU from the [release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.1), extract it, and run `python3 launch.py` (Linux) or `py -3 .\launch.py` (Windows). See the [quickstart](docs/V0171-QUICKSTART.md).
 
-**Update** with `update.cmd` on Windows or `bash install-l0xre.sh --update` on Linux. **Slow on Linux?** Run `doctor` and it tells you why ([how](docs/V0132-RELEASE.md)).
+**Use it.** L0xRE serves an OpenAI-compatible API at **`http://127.0.0.1:8080/v1`**. The model name is **`Inkling-2-Mini`** (Inkling profile) or **`L0xRE-27b-Low`** (Qwen profile). Point any app or agent that accepts a custom OpenAI endpoint at it.
+
+**Update** with `update.cmd` on Windows or `bash install-l0xre.sh --update` on Linux. An install made before v0.1.7.1 keeps the Qwen profile and its model files.
 
 ## Let your AI agent install it
 
-For Inkling Low, point your agent to the [v0.1.7 quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md). For the existing Qwen installer, paste this to your AI agent:
+Paste this to your AI agent:
 
 > Install L0xRE on this machine by following https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/main/docs/AGENT-INSTALL.md, then connect yourself to it.
 
