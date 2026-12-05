@@ -323,12 +323,9 @@ $gpuRecords
         $releaseTag = 'l0xre-' + $Matches[1]
         Assert-Install ($selected.package.url.EndsWith("/$releaseTag/" + $selected.package.filename)) "$releaseTag route points to a legacy or unpublished placeholder"
         Assert-Install ($selected.memory_profile -eq '12gb' -and $selected.package.launcher_style -eq 'v017') 'Live catalog selected the wrong memory profile or launcher'
-        $expectedQualified = $card.name -eq 'NVIDIA GeForce RTX 5090'
-        Assert-Install ($selected.hardware_qualified_for_gpu -eq $expectedQualified) 'Live catalog overstates native Windows hardware validation'
-        if ($card.arch -in @('sm86','sm89')) {
-            Assert-Install ($selected.package.status -eq 'build-verified') 'Build-only Windows status lost'
-        }
-        # v0.1.7.1 kits download their own pinned assets; the catalog lists them per profile
+        Assert-Install (-not $selected.hardware_qualified_for_gpu) 'Live catalog overstates native Windows hardware validation'
+        Assert-Install ($selected.package.status -eq 'build-verified') 'Build-only Windows status lost'
+        # Unified kits download their own pinned assets; the catalog lists them per profile.
         $ink = @($selected.package.model_assets.inkling)
         Assert-Install (($ink | ForEach-Object { $_.key }) -join ',' -eq 'model,draft,sparse_map,mmproj') 'Inkling asset list changed'
         Assert-Install ($ink[0].filename -eq 'L0xRE-v3-final-polished-Inkling-Mini-2-Low.gguf') 'Inkling default model changed'

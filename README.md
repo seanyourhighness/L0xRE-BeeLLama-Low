@@ -18,11 +18,15 @@
 # Uncensored On-Demand
 # Inkling Low · Up to 1M Context · 12 GB Profile
 
-**L0xRE v0.1.7.1: Inkling Low and Qwen F1 in one Linux and native Windows runtime, with a one-command installer that downloads and verifies everything.**
+**L0xRE v0.1.7.2: Inkling Low and Qwen F1 in one Linux and native Windows runtime, with a one-command installer that downloads and verifies everything.**
 
-**[⬇ Download v0.1.7.1](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.1)** · **[Quickstart](docs/V0171-QUICKSTART.md)** · **[Install](#install)** · **[What's fixed](docs/V0171-RELEASE.md)**
+**[⬇ Download v0.1.7.2](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.2)** · **[Quickstart](docs/V0171-QUICKSTART.md)** · **[Install](#install)** · **[What's fixed](docs/V0172-RELEASE.md)**
 
 </div>
+
+## v0.1.7.2 Qwen stability and sparse attention fixes
+
+Fixes a Qwen crash on RTX 30/40 series cards and an error on greedy (`temperature: 0`) requests. Restores Qwen's sparse attention path for deep requests. Update with `update.cmd` or `bash install-l0xre.sh --update`. [Release notes](docs/V0172-RELEASE.md) · [Issue #42](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/42)
 
 ## v0.1.7.1: setup fixes, verified downloads, the 3060 profile everywhere
 
@@ -118,7 +122,7 @@ bash install-l0xre.sh
 ~/L0xRE/start.sh
 ```
 
-**Without the installer:** download the archive for your OS and GPU from the [release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.1), extract it, and run `python3 launch.py` (Linux) or `py -3 .\launch.py` (Windows). See the [quickstart](docs/V0171-QUICKSTART.md).
+**Without the installer:** download the archive for your OS and GPU from the [release](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/releases/tag/l0xre-v0.1.7.2), extract it, and run `python3 launch.py` (Linux) or `py -3 .\launch.py` (Windows). See the [quickstart](docs/V0171-QUICKSTART.md).
 
 **Use it.** L0xRE serves an OpenAI-compatible API at **`http://127.0.0.1:8080/v1`**. The model name is **`Inkling-2-Mini`** (Inkling profile) or **`L0xRE-27b-Low`** (Qwen profile). Point any app or agent that accepts a custom OpenAI endpoint at it.
 
