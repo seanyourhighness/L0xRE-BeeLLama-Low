@@ -34,8 +34,11 @@ After installing or updating, open the launcher for the model you want:
 | --- | --- | --- |
 | Qwen | `start-qwen.cmd` | `./start-qwen.sh` |
 | Inkling | `start-inkling.cmd` | `./start-inkling.sh` |
+| Inkling, Very Low VRAM | `start-inkling-very-low-vram.cmd` | `./start-inkling-very-low-vram.sh` |
 
 `start.cmd` and `start.sh` still open the profile selected during installation. Stop the current server before switching profiles. The launcher downloads any missing model files on first use.
+
+**Inkling, Very Low VRAM** uses a 524,288-token context, batch size 1024, and microbatch size 512. It inherits the installed vision setting.
 
 Options (Linux / Windows):
 

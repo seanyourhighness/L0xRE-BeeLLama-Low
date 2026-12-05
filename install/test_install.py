@@ -236,9 +236,16 @@ class ArtifactTests(unittest.TestCase):
                 self.assertEqual(argv[argv.index("--port") + 1], "8191")
                 self.assertIn("--no-vision", argv)
                 self.assertEqual(argv[-2:], ["--low-vram", "on"])
+            very_low = root / "start-inkling-very-low-vram.sh"
+            argv = json.loads(subprocess.check_output(
+                [str(very_low), "--no-download", "--", "--temp", "0.2"], text=True))
+            self.assertIn("--no-vision", argv)
+            self.assertEqual(argv[-14:], ["--no-download", "--profile", "inkling", "--low-vram", "off",
+                                         "--", "-b", "1024", "-ub", "512", "-c", "524288", "--temp", "0.2"])
             self.assertEqual(installer.main(["--dir", str(root), "--rollback"]), 0)
             self.assertFalse((root / "start-qwen.sh").exists())
             self.assertFalse((root / "start-inkling.sh").exists())
+            self.assertFalse(very_low.exists())
 
     def test_update_preferences_and_verified_rollback(self):
         with tempfile.TemporaryDirectory() as temp:
