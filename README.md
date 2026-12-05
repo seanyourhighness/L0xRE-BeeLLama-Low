@@ -35,6 +35,10 @@ The [L0xRE-v1-Inkling-Mini-2-Low model](https://huggingface.co/YourHighnessLA/L0
 
 Choose the archive for your OS and GPU, then follow the [Inkling Low quickstart](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/blob/l0xre-v0.1.7/docs/V017-QUICKSTART.md). The model, draft, and sparse map are separate from the runtime archive. Leave room in the context window for your response, and allow VRAM headroom for a display or other applications.
 
+## v0.1.7: V3 polished V2 Inkling Low
+
+**V3-polished quant — [L0xRE v2 Inkling Low](https://huggingface.co/YourHighnessLA/L0xRE-v2-Inkling-Mini-2-Low)** — `L0xRE-v3-beta-Inkling-Mini-2-Low.gguf` (9.88 GB, SHA-256 `5068028c27c0ea6c67c7d4778372a374f312f7bac47819b148804374c6d2f28b`). Same body and embedding layout as v1, with the output head refit and the V3 sparse-map polish.
+
 ## v0.1.6 decode benchmarks
 
 ### Short-prompt decode by card
