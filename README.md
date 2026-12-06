@@ -17,7 +17,7 @@ curl.exe -LO https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-L
 .\install.cmd
 ```
 
-**Linux or WSL2** requires Python 3.12+, `curl`, `zstd`, and glibc 2.39+ (Ubuntu 24.04 or newer).
+**Linux or WSL2** requires Python 3.12+, `curl`, `zstd`, and glibc 2.39+ (Ubuntu 24.04 or newer). WSL2 has been tested only on the RTX 5090. RTX 30 and 40 series GPUs under WSL2 are untested, and one RTX 3060 setup crashes at startup ([#48](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/48)). On those cards, use native Linux or Windows.
 
 ```bash
 curl -fL -o install-l0xre.sh https://raw.githubusercontent.com/seanyourhighness/L0xRE-BeeLLama-Low/main/install/install.sh

@@ -9,6 +9,8 @@ Two profiles ship in every archive:
 
 Vision is on by default and loaded on demand, so text-only use keeps the projector's VRAM free. A 12 GB card that also drives a desktop gets reduced-memory settings automatically.
 
+WSL2 has been tested only on the RTX 5090. RTX 30 and 40 series GPUs under WSL2 are untested, and one RTX 3060 setup crashes at startup ([#48](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/48)). On those cards, use native Linux or Windows.
+
 **Linux / WSL2** needs Python 3.12+, `curl`, `zstd`, glibc 2.39+ (Ubuntu 24.04 or newer) and a working NVIDIA driver:
 
 ```bash
