@@ -30,9 +30,12 @@ The packaged Linux sm89 archive also passed 10 alternating greedy and sampled re
 | --- | --- |
 | Linux sm120 (RTX 5090, WSL2) | **Build verified** with the corrected Qwen profile. The initial v0.1.7.2 runtime passed the Qwen crash and greedy checks and the Inkling chat, tool, vision, and long-input smoke tests. |
 | Windows sm120 (RTX 5090, native) | **Build verified** with the corrected Qwen profile. The initial v0.1.7.2 runtime passed the Qwen installer, greedy, long-input, and vision smoke tests. |
-| Linux sm89 (RTX 4090) | **Qwen** passed 10/10 alternating greedy and sampled requests. Compared with v0.1.6.5, the corrected profile cleared the 2% slowdown limit on the paired workloads below. **Inkling** retrieved the expected value in raw completion at 20K, 112K, and 313K with both builds. Prefill was within 1% at all three depths. Decode on the identical 112K continuation was 188.9 vs. 186.8 tok/s, and 313K decode was 52.8 vs. 53.1 tok/s. Peak Inkling VRAM was 11,124 MiB for both. |
-| Linux sm86 (RTX 3060) | **Qwen** passed 10/10 alternating greedy and sampled requests. One sampled 86,785-token run showed lower draft acceptance and decode throughput. The RTX 3060 measurements below document the difference. |
+| Linux sm89 (RTX 4090, native Linux) | **Qwen** passed 10/10 alternating greedy and sampled requests. Compared with v0.1.6.5, the corrected profile cleared the 2% slowdown limit on the paired workloads below. **Inkling** retrieved the expected value in raw completion at 20K, 112K, and 313K with both builds. Prefill was within 1% at all three depths. Decode on the identical 112K continuation was 188.9 vs. 186.8 tok/s, and 313K decode was 52.8 vs. 53.1 tok/s. Peak Inkling VRAM was 11,124 MiB for both. |
+| Linux sm86 (RTX 3060, native Linux) | **Qwen** passed 10/10 alternating greedy and sampled requests. One sampled 86,785-token run showed lower draft acceptance and decode throughput. The RTX 3060 measurements below document the difference. |
 | Windows sm86 and sm89 | **Build verified.** The in-place GDN check accepts these GPUs. |
+| Linux sm86 and sm89 under WSL2 | **Untested.** One WSL2 RTX 3060 setup with driver 621.47 aborts with `free(): invalid pointer` during CUDA startup, before the server opens its port ([#48](https://github.com/seanyourhighness/L0xRE-BeeLLama-Low/issues/48)). We could not reproduce the crash on the WSL2 RTX 5090. |
+
+The RTX 3060 and RTX 4090 runs used native Ubuntu 24.04.5 with NVIDIA driver 620.70.06. The RTX 5090 Linux runs used WSL2 with driver 617.42.
 
 Inkling's profile and models are unchanged from v0.1.7.1.
 
